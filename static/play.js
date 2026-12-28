@@ -117,26 +117,60 @@
     return top < innerHeight * .45 && bottom > innerHeight * .55
   }
 
-  // Turn over: fills while it lies on its face
+  // A tap, a drag of any length or the keyboard: whatever someone tries works
+  function gesture(phone, act) {
+    let start = null, moved = false
+    phone.addEventListener("pointerdown", event => {
+      start = [event.clientX, event.clientY]
+      moved = false
+      phone.setPointerCapture(event.pointerId)
+    })
+    phone.addEventListener("pointerup", event => {
+      moved = start !== null && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 12
+      start = null
+      if (moved) act()
+    })
+    phone.addEventListener("pointercancel", () => { start = null })
+    // A mouse also clicks at the end of a drag; the keyboard clicks without any pointer
+    phone.addEventListener("click", event => { if (!moved || event.detail === 0) act() })
+  }
+
+  // Turn over: the drawn phone follows the finger, and fills while it lies on its face
   const turn = find("turn")
   const flat = turn.querySelector(".phone")
-  flat.addEventListener("click", () => {
-    const over = flat.classList.toggle("over")
-    flat.setAttribute("aria-pressed", over)
+  let angle = 0, pulled = 0, grip = null
+  const lean = degrees => flat.style.setProperty("--y", degrees + "deg")
+  const isOver = () => angle / 180 % 2 !== 0
+  flat.addEventListener("pointerdown", event => { grip = event.clientX; pulled = 0 })
+  flat.addEventListener("pointermove", event => {
+    if (grip === null) return
+    pulled = event.clientX - grip
+    flat.classList.add("held")
+    lean(angle + clamp(pulled / flat.offsetWidth * 1.5 + 1, 2) * 180 - 180)
+  })
+  const release = () => { grip = null; flat.classList.remove("held"); lean(angle) }
+  flat.addEventListener("pointerup", release)
+  flat.addEventListener("pointercancel", release)
+  gesture(flat, () => {
+    angle += pulled < 0 ? -180 : 180
+    pulled = 0
+    lean(angle)
+    flat.classList.toggle("over", isOver())
+    flat.setAttribute("aria-pressed", isOver())
     run()
   })
 
   // The umbrella keeps the bar dry: once folded, the rain fills it
   const rain = find("rain")
   const wet = rain.querySelector(".phone")
-  wet.addEventListener("click", () => { wet.classList.toggle("shut"); run() })
+  gesture(wet, () => { wet.classList.toggle("shut"); run() })
 
   // The cat says no, until it does not
   const cat = find("cat")
   const asleep = cat.querySelector(".phone")
   const no = cat.querySelector(".no-no").textContent
   let hush = 0
-  asleep.addEventListener("click", () => {
+  gesture(asleep, () => {
     if (done.get(cat) === 1) return
     add(cat, .25)
     clearTimeout(hush)
@@ -152,7 +186,7 @@
   const basket = find("basket")
   const ball = basket.querySelector(".ball")
   let flying = false
-  basket.querySelector(".phone").addEventListener("click", async () => {
+  gesture(basket.querySelector(".phone"), async () => {
     if (flying) return
     flying = true
     if (!still.matches) {
@@ -190,36 +224,16 @@
   function tick(now) {
     const passed = Math.min(100, now - before)
     before = now
-    const turning = done.get(turn)
-    const over = flat.classList.contains("over")
-    if (over) add(turn, passed / 2600)
-    else if (turning > 0) fill(turn, turning - passed / 1300)
+    const lying = isOver() && done.get(turn) < 1
+    if (lying) add(turn, passed / 2000)
     const waiting = inView(nothing) && done.get(nothing) < 1
     if (waiting && now - quiet > 700) add(nothing, passed / 5000)
-    const busy = done.get(turn) < 1 && (over || done.get(turn) > 0)
     const pouring = wet.classList.contains("shut") && done.get(rain) < 1
     if (pouring) add(rain, passed / 3000)
-    clock = waiting || busy || pouring ? requestAnimationFrame(tick) : 0
+    clock = waiting || lying || pouring ? requestAnimationFrame(tick) : 0
   }
   new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) run() }, { threshold: [.1, .5, .6, .9] }).observe(nothing)
   addEventListener("scroll", () => { if (inView(nothing)) run() }, { passive: true })
-
-  // Offer the language of the visitor, never impose it
-  const links = [...document.querySelectorAll(".languages li a")]
-  const short = tag => tag.toLowerCase().split("-")[0]
-  const here = short(root.lang)
-  const wanted = navigator.languages.map(short).find(tag => links.some(link => short(link.hreflang) === tag))
-  if (wanted && wanted !== here) {
-    const link = links.find(link => short(link.hreflang) === wanted)
-    const mine = document.querySelector(".mine")
-    mine.href = link.href
-    mine.textContent = link.textContent
-    mine.lang = mine.hreflang = link.hreflang
-    mine.hidden = false
-  }
-  const menu = document.querySelector(".languages")
-  addEventListener("keydown", event => { if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus() } })
-  addEventListener("click", event => { if (!menu.contains(event.target)) menu.open = false })
 
   draw()
 })()

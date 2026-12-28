@@ -29,7 +29,7 @@ Then, from the game:
 
 ## Languages
 
-English is at the root, the others at `/fr/`, `/de/`… The page offers visitors their language, it never sends them there by itself. A new language is a file in `texts/` and its code in `LANGUAGES` (`build.py`).
+English is at the root, the others at `/fr/`, `/de/`… The root opens in the language of the browser, or in the one chosen by hand (kept in `localStorage`); any other address stays as it is. A new language is a file in `texts/` and its code in `LANGUAGES` (`build.py`).
 
 ## Credits
 

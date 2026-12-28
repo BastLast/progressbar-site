@@ -74,18 +74,21 @@ html:not(.js) :is(.key, .page) { display: none; }
 .phone { display: block; align-self: center; width: min(86vw, 62rem, 110svh); perspective: 1600px; }
 button.phone { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
 button.phone:active { cursor: grabbing; }
-[data-way=turn] .phone { cursor: pointer; }
+:is([data-way=rain], [data-way=cat], [data-way=basket]) .phone { cursor: pointer; }
 .phone:focus-visible { outline-offset: 1.4rem; border-radius: 3rem; }
 .screen { position: relative; display: flex; flex-direction: column; align-items: center; aspect-ratio: 20 / 9; padding: 7% 7% 0; background: #000; color: #fff; border: clamp(8px, 1.3vw, 16px) solid #17171a; border-radius: clamp(1.7rem, 5vw, 4rem); box-shadow: 0 0 0 2px #3a3a40; transform: translateX(var(--x, 0)) rotate(var(--r, -3deg)); }
 .screen b { font-weight: 800; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1; letter-spacing: -.05em; }
 .bar { width: 100%; margin-top: 4%; background: var(--track); overflow: hidden; }
 .bar, .bar i { display: block; height: clamp(9px, 1.5vw, 20px); border-radius: 99px; }
 .bar i { width: 100%; background: var(--tint); transform: translateX(calc(var(--g, 1) * 100% - 100%)); }
-[data-way=turn] .screen { --r: 3deg; transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
+[data-way=turn] .screen { transform: rotate(3deg) rotateY(var(--y, 0deg)); transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
 [data-way=turn] b { transform: scaleX(-1); }
-[data-way=turn] .over .screen { transform: rotate(-3deg) rotateY(180deg); }
+[data-way=turn] .over .screen { transform: rotate(-3deg) rotateY(var(--y, 180deg)); }
+[data-way=turn] .held .screen { transition: none; }
+/* These can be pulled in any direction; the page still scrolls from anywhere else */
+.umbrella, .purr, .ball { touch-action: none; }
 [data-way=nothing] .screen { --r: 2deg; }
-.plus { display: grid; place-items: center; width: 13%; aspect-ratio: 1.6; margin-top: 7%; border-radius: 26%; background: var(--tint); color: var(--night); font-weight: 800; font-size: clamp(1rem, 2.4vw, 2rem); line-height: 1; }
+.plus { flex: none; min-height: 0; display: grid; place-items: center; width: 13%; aspect-ratio: 1.6; margin-top: 7%; border-radius: 26%; background: var(--tint); color: var(--night); font-weight: 800; font-size: clamp(1rem, 2.4vw, 2rem); line-height: 1; }
 .no .bar { animation: no .4s; }
 @keyframes no { 20%, 60% { transform: translateX(-2%); } 40%, 80% { transform: translateX(2%); } }
 

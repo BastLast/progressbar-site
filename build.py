@@ -72,6 +72,19 @@ def head(code, title, description, codes, page=""):
 <link rel="stylesheet" href="{version('style.css')}">"""
 
 
+def welcome():
+    """At the root only, before anything is drawn: the language chosen earlier, or that of the browser."""
+    return f"""<script>(() => {{
+let chosen = null
+try {{ chosen = localStorage.getItem("language") }} catch {{}}
+const known = {json.dumps(LANGUAGES)}
+const language = known.includes(chosen) ? chosen : navigator.languages.map(tag => tag.toLowerCase().split("-")[0]).find(tag => known.includes(tag))
+if (!language || language === "en" || location.hash === "#en") return
+document.documentElement.style.display = "none"
+location.replace("/" + language + "/" + location.search)
+}})()</script>"""
+
+
 def structured(code):
     t = TEXTS[code]
     stores = [SITE["googlePlay"]] + ([APPLE] if APPLE else [])
@@ -183,9 +196,13 @@ def home(code):
         level("nothing", "--c:var(--cream);--tint:var(--orange)", e["nothing"],
               f"""<div class="phone">{phone(19, '<span class="plus">+</span>')}</div>"""),
     ])
-    return f"""{head(code, t['title'], f"{t['short']} {t['free']}", LANGUAGES)}
+    start = head(code, t['title'], f"{t['short']} {t['free']}", LANGUAGES)
+    if code == "en":
+        start = start.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + welcome(), 1)
+    return f"""{start}
 {structured(code)}
 <script>document.documentElement.classList.add("js")</script>
+<script src="{version('language.js')}" defer></script>
 <script src="{version('play.js')}" defer></script>
 </head>
 <body>
@@ -229,6 +246,7 @@ def article(code, page):
     first, body = (HERE / "pages" / f"{page}.{code}.html").read_text().split("\n", 1)
     title = re.search(r"<h1>(.*?)</h1>", body).group(1)
     return f"""{head(code, f"{title} · ProgressBar", first, PAPERS, page)}
+<script src="{version('language.js')}" defer></script>
 </head>
 <body class="paper">
 {top(code, PAPERS, page)}
