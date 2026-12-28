@@ -60,7 +60,7 @@ def head(code, title, description, codes, page=""):
 <meta property="og:url" content="{here}">
 <meta property="og:locale" content="{t['locale']}">
 {others}
-<meta property="og:image" content="{URL}/og.png">
+<meta property="og:image" content="{URL}{version('og.png')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ProgressBar">
@@ -189,7 +189,7 @@ def home(code):
         level("shake", "--c:var(--coral);--tint:var(--violet)", e["shake"],
               f'<button class="phone" type="button" aria-label="11. {e["shake"]}">{phone(11)}</button>'),
         level("turn", "--c:var(--blue);--tint:var(--yellow)", e["turn"],
-              f'<button class="phone" type="button" aria-pressed="false" aria-label="33. {e["turn"]}">{phone(33)}</button>'),
+              f'<button class="phone" type="button" aria-pressed="false" aria-label="37. {e["turn"]}">{phone(37)}</button>'),
         level("cat", "--c:var(--violet);--tint:var(--pink)", "", drawn("cat", f'<span class="no-no" aria-hidden="true">{e["no"]}</span>')),
         level("basket", "--c:var(--pink);--tint:var(--violet)", "", drawn("basket")),
         level("nothing", "--c:var(--cream);--tint:var(--orange)", e["nothing"],
