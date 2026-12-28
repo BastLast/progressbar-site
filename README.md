@@ -19,9 +19,9 @@ Everything is in `site.json`:
 
 Then, from the game:
 
-- `texts/`: take the 14 `store/*/fiche.txt` again (`{n}` stands for the number of levels);
+- `texts/`: `short`, for search engines, is the short text of the 14 `store/*/fiche.txt` (`{n}` stands for the number of levels). The home page shows the levels rather than telling about them: keep it to a few words;
 - `pages/`: the privacy and help pages, in English and French, follow its `PRIVACY.md` and `SUPPORT.md`;
-- `build.py`: the three phones of the home page show the place of their level in the game (`Levels.kt`), which moves when levels do.
+- `build.py` and `drawings.py`: the phones of the home page show the place of their level in the game (`Levels.kt`), which moves when levels do.
 
 ## Google
 

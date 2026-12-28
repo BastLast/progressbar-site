@@ -4,7 +4,5 @@
   "googlePlay": "https://play.google.com/store/apps/details?id=com.bastlast.progressbar",
   "appStoreId": null,
   "crownicles": { "fr": "https://crownicles.com/", "other": "https://crownicles.com/en/" },
-  "discord": "https://discord.gg/SQqX39r",
-  "gameCode": "https://github.com/BastLast/ProgressBar",
-  "siteCode": "https://github.com/BastLast/progressbar-site"
+  "gameCode": "https://github.com/BastLast/ProgressBar"
 }

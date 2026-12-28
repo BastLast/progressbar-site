@@ -1,4 +1,4 @@
-// The page is a bar: scrolling fills half of it, the four things to do fill the rest.
+// The page is a bar: scrolling fills half of it, the levels to play fill the rest.
 (() => {
   const root = document.documentElement
   const still = matchMedia("(prefers-reduced-motion: reduce)")
@@ -12,7 +12,7 @@
   const clamp = (value, max = 1) => Math.min(max, Math.max(0, value))
 
   // What scrolling alone gives to a section that asks for something
-  const GIVEN = { press: 38, shake: 22, turn: 22, nothing: 12 }
+  const GIVEN = { press: 38, shake: 22, turn: 22, rain: 22, cat: 22, basket: 22, nothing: 12 }
 
   function draw() {
     const height = innerHeight
@@ -20,7 +20,8 @@
     const read = end > 0 ? clamp(scrollY / end) : 1
     const sum = [...done.values()].reduce((a, b) => a + b, 0) / ways.length
     // The last pixels of a scroll are often missing
-    const all = (read > .995 ? 1 : read) * 50 + sum * 50
+    // Once full, it stays full
+    const all = total.classList.contains("full") ? 100 : (read > .995 ? 1 : read) * 50 + sum * 50
     for (const section of sections) {
       if (section === total) continue
       const box = section.getBoundingClientRect()
@@ -125,6 +126,50 @@
     run()
   })
 
+  // The umbrella keeps the bar dry: once folded, the rain fills it
+  const rain = find("rain")
+  const wet = rain.querySelector(".phone")
+  wet.addEventListener("click", () => { wet.classList.toggle("shut"); run() })
+
+  // The cat says no, until it does not
+  const cat = find("cat")
+  const asleep = cat.querySelector(".phone")
+  const no = cat.querySelector(".no-no").textContent
+  let hush = 0
+  asleep.addEventListener("click", () => {
+    if (done.get(cat) === 1) return
+    add(cat, .25)
+    clearTimeout(hush)
+    asleep.classList.remove("said")
+    if (done.get(cat) === 1) return asleep.classList.add("yes")
+    void asleep.offsetWidth
+    asleep.classList.add("said")
+    say.textContent = no
+    hush = setTimeout(() => asleep.classList.remove("said"), 1100)
+  })
+
+  // Every throw goes in
+  const basket = find("basket")
+  const ball = basket.querySelector(".ball")
+  let flying = false
+  basket.querySelector(".phone").addEventListener("click", async () => {
+    if (flying) return
+    flying = true
+    if (!still.matches) {
+      const at = (x, y, size = 1, offset) => ({ transform: `translate(${x}px, ${y}px) scale(${size})`, offset })
+      const arc = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => at(150 + 307 * i / 8, 257 - 167 * i / 8 - 260 * i / 8 * (1 - i / 8), 1 - .55 * i / 8, i / 8 * .7))
+      await ball.animate([...arc, at(457, 257, .9, .82), at(150, 257, 1, 1)], 1300).finished
+    }
+    flying = false
+    add(basket, 1 / 3)
+  })
+
+  // What moves by itself rests while it is out of sight
+  const eyes = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle("seen", entry.isIntersecting)
+  })
+  for (const section of sections) eyes.observe(section)
+
   // Do nothing: fills as long as nobody touches anything
   const nothing = find("nothing")
   const TOUCHES = ["pointermove", "pointerdown", "keydown", "wheel", "scroll", "touchmove"]
@@ -139,7 +184,7 @@
     nothing.classList.add("no")
   }, { passive: true })
 
-  // One clock for the two that fill with time; it stops when neither needs it
+  // One clock for those that fill with time; it stops when none needs it
   let clock = 0, before = 0
   function run() { if (!clock) { before = performance.now(); clock = requestAnimationFrame(tick) } }
   function tick(now) {
@@ -152,7 +197,9 @@
     const waiting = inView(nothing) && done.get(nothing) < 1
     if (waiting && now - quiet > 700) add(nothing, passed / 5000)
     const busy = done.get(turn) < 1 && (over || done.get(turn) > 0)
-    clock = waiting || busy ? requestAnimationFrame(tick) : 0
+    const pouring = wet.classList.contains("shut") && done.get(rain) < 1
+    if (pouring) add(rain, passed / 3000)
+    clock = waiting || busy || pouring ? requestAnimationFrame(tick) : 0
   }
   new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) run() }, { threshold: [.1, .5, .6, .9] }).observe(nothing)
   addEventListener("scroll", () => { if (inView(nothing)) run() }, { passive: true })

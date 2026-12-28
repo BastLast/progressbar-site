@@ -4,6 +4,8 @@ What changes with a release is in site.json, the words are in texts/."""
 import datetime, hashlib, json, pathlib, re, shutil, subprocess
 from html import escape
 
+import drawings
+
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "_site"
 SITE = json.loads((HERE / "site.json").read_text())
@@ -99,16 +101,19 @@ def structured(code):
     return f'<script type="application/ld+json">{data.replace("</", "<\\/")}</script>'
 
 
-def stores(t):
-    play = f"""<a class="store" href="{SITE['googlePlay']}&amp;hl={t['lang']}">
+def play(t):
+    return f"""<a class="store" href="{SITE['googlePlay']}&amp;hl={t['lang']}">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.6v18.8L20.5 12z"/></svg>
-<span><small>Android</small> Google Play</span></a>"""
+<span>Google Play</span></a>"""
+
+
+def stores(t):
     phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.5" width="12" height="21" rx="3"/></svg>'
     if APPLE:
-        apple = f'<a class="store" href="{APPLE}">{phone}<span><small>iPhone, iPad</small> App Store</span></a>'
+        apple = f'<a class="store" href="{APPLE}">{phone}<span>App Store</span></a>'
     else:
         apple = f'<p class="store later">{phone}<span><small>{escape(t["soon"])}</small> App Store</span></p>'
-    return f'<div class="stores">{play}{apple}</div>'
+    return f'<div class="stores">{play(t)}{apple}</div>'
 
 
 def languages(code, codes, page=""):
@@ -117,45 +122,67 @@ def languages(code, codes, page=""):
         f'{" aria-current=\"page\"" if c == code else ""}>{TEXTS[c]["name"]}</a></li>' for c in codes)
 
 
+def menu(code, codes, page=""):
+    t = TEXTS[code]
+    return f"""<details class="languages">
+<summary><span class="hidden">{escape(t['languages'])}: </span>{t['name']}</summary>
+<ul>{languages(code, codes, page)}</ul>
+</details>"""
+
+
 def top(code, codes, page=""):
     t = TEXTS[code]
-    # The home page already says its name, in much bigger letters
+    # The home page already says its name, in much bigger letters, and has its languages at the bottom
     brand = f'<p class="brand"><a href="{path(code)}">ProgressBar</a></p>\n' if page else ""
     return f"""<a class="skip" href="#content">{escape(t['skip'])}</a>
 <header class="top">
 {brand}<a class="mine" hidden></a>
-<details class="languages">
-<summary><span class="hidden">{escape(t['languages'])}: </span>{t['name']}</summary>
-<ul>{languages(code, codes, page)}</ul>
-</details>
+{menu(code, codes, page) if page else ""}
 </header>"""
 
 
-def foot(code):
+def foot(code, more=""):
     t = TEXTS[code]
-    e = {k: escape(v) for k, v in t.items() if isinstance(v, str)}
+    e = {k: escape(v) for k, v in t.items()}
     english = "" if code in PAPERS else ' hreflang="en"'
     return f"""<footer>
-<p class="idea"><a href="{SITE['discord']}">{e['idea']}</a></p>
 <ul>
 <li><a href="{paper(code, 'privacy')}"{english}>{e['privacy']}</a></li>
 <li><a href="{paper(code, 'support')}"{english}>{e['support']}</a></li>
 <li><a href="{SITE['gameCode']}">{e['code']}</a></li>
-<li><a href="{SITE['siteCode']}">{e['site_code']}</a></li>
 </ul>
-</footer>"""
+{more}</footer>"""
 
 
 def phone(number, extra=""):
     return f'<span class="screen" aria-hidden="true"><b>{number}</b><i class="bar"><i></i></i>{extra}</span>'
 
 
+def level(way, colours, title, inside):
+    """A level of the game to play in the page, with a few words or none at all."""
+    title = f'<div class="ink"><h2>{title}</h2></div>\n' if title else ""
+    return f"""<section data-way="{way}" style="{colours}">
+{title}{inside}
+</section>"""
+
+
 def home(code):
     t = TEXTS[code]
-    e = {k: escape(v) for k, v in t.items() if isinstance(v, str)}
-    facts = "".join(f"<li>{escape(f)}</li>" for f in t["facts"])
+    e = {k: escape(v) for k, v in t.items()}
     crownicles = SITE["crownicles"].get(code, SITE["crownicles"]["other"])
-    name, _, kind = re.match(r"(Crownicles)([,，、]\s*)(.*)", t["crown"]).groups()
+    drawn = lambda name, extra="": (f'<button class="phone" type="button" aria-label="{e[name]}">'
+                                    f'<span class="screen scene">{getattr(drawings, name)()}</span>{extra}</button>')
+    levels = "\n\n".join([
+        level("shake", "--c:var(--coral);--tint:var(--violet)", e["shake"],
+              f'<button class="phone" type="button" aria-label="11. {e["shake"]}">{phone(11)}</button>'),
+        level("turn", "--c:var(--blue);--tint:var(--yellow)", e["turn"],
+              f'<button class="phone" type="button" aria-pressed="false" aria-label="33. {e["turn"]}">{phone(33)}</button>'),
+        level("rain", "--c:var(--green);--tint:var(--blue)", "", drawn("rain")),
+        level("cat", "--c:var(--violet);--tint:var(--pink)", "", drawn("cat", f'<span class="no-no" aria-hidden="true">{e["no"]}</span>')),
+        level("basket", "--c:var(--pink);--tint:var(--violet)", "", drawn("basket")),
+        level("nothing", "--c:var(--cream);--tint:var(--orange)", e["nothing"],
+              f"""<div class="phone">{phone(19, '<span class="plus">+</span>')}</div>"""),
+    ])
     return f"""{head(code, t['title'], f"{t['short']} {t['free']}", LANGUAGES)}
 {structured(code)}
 <script>document.documentElement.classList.add("js")</script>
@@ -168,60 +195,28 @@ def home(code):
 <section class="hero" data-way="press" style="--c:var(--yellow)">
 <div class="ink">
 <h1>ProgressBar</h1>
-<p class="lead">{e['short']}</p>
+<p class="lead">{e['hook']}</p>
 </div>
 <div class="act">
 {stores(t)}
-<button class="key" type="button">{e['press']}</button>
+<button class="key" type="button" aria-label="+ {e['press']}">+</button>
 </div>
 </section>
 
-<section data-way="shake" style="--c:var(--coral);--tint:var(--violet)">
-<div class="ink"><h2>{e['shake']}</h2></div>
-<button class="phone" type="button" aria-label="11. {e['shake']}">{phone(11)}</button>
-</section>
-
-<section data-way="turn" style="--c:var(--blue);--tint:var(--yellow)">
-<div class="ink"><h2>{e['turn']}</h2></div>
-<button class="phone" type="button" aria-pressed="false" aria-label="33. {e['turn']}">{phone(33)}</button>
-</section>
-
-<section data-way="nothing" style="--c:var(--pink);--tint:var(--pink)">
-<div class="ink"><h2>{e['nothing']}</h2></div>
-<div class="phone">{phone(19, '<span class="plus">+</span>')}</div>
-</section>
-
-<section class="facts" style="--c:var(--green)">
-<div class="ink">
-<h2>{e['intro']}</h2>
-<p class="lead">{e['how']}</p>
-<ul>{facts}</ul>
-<p>{e['sensor']}</p>
-</div>
-</section>
-
-<section class="crownicles" style="--c:var(--violet)">
-<div class="ink">
-<p class="lead">{e['same']}</p>
-<h2>{name}</h2>
-<p class="lead kind">{escape(kind)}</p>
-<p>{e['crown_text']}</p>
-</div>
-<div class="act">
-<a class="store" href="{crownicles}"><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy"><span>{e['crown_cta']}</span></a>
-</div>
-</section>
+{levels}
 
 <section class="total" style="--c:var(--orange)">
 <div class="ink">
-<h2><span class="percent" aria-hidden="true">100 %</span>
-<span class="todo">{e['page_bar']}</span><span class="done">{e['full']}</span></h2>
+<p class="percent" aria-hidden="true">100 %</p>
+<h2 class="done">{e['full']}</h2>
 </div>
-<div class="act">{stores(t)}</div>
+<div class="act">{play(t)}</div>
 </section>
 
+<a class="crown" href="{crownicles}"><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy"><span>{e['crown']}</span></a>
+
 </main>
-{foot(code)}
+{foot(code, menu(code, LANGUAGES))}
 <div class="page" role="progressbar" aria-label="{e['progress']}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
 <p class="hidden" role="status"></p>
 </body>
