@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Writes the whole site into _site/: python3 build.py (standard library only).
+What changes with a release is in site.json, the words are in texts/."""
+import datetime, hashlib, json, pathlib, re, shutil, subprocess
+from html import escape
+
+HERE = pathlib.Path(__file__).parent
+OUT = HERE / "_site"
+SITE = json.loads((HERE / "site.json").read_text())
+URL = SITE["url"]
+APPLE = SITE["appStoreId"] and f"https://apps.apple.com/app/id{SITE['appStoreId']}"
+LANGUAGES = "en fr de es it pt nl pl ru tr id ja ko zh".split()
+TEXTS = {code: json.loads((HERE / "texts" / f"{code}.json").read_text().replace("{n}", str(SITE["levels"])))
+         for code in LANGUAGES}
+# The pages the stores ask for exist in these languages only
+PAPERS = ["en", "fr"]
+
+
+def version(name):
+    return f"/{name}?v={hashlib.sha1((HERE / 'static' / name).read_bytes()).hexdigest()[:8]}"
+
+
+def path(code, page=""):
+    return ("/" if code == "en" else f"/{code}/") + (f"{page}/" if page else "")
+
+
+def paper(code, page):
+    return path(code if code in PAPERS else "en", page)
+
+
+def alternates(codes, page=""):
+    links = [f'<link rel="alternate" hreflang="{TEXTS[c]["lang"]}" href="{URL}{path(c, page)}">' for c in codes]
+    return "\n".join(links + [f'<link rel="alternate" hreflang="x-default" href="{URL}{path("en", page)}">'])
+
+
+def head(code, title, description, codes, page=""):
+    t = TEXTS[code]
+    here = URL + path(code, page)
+    fonts = ["latin"] if code not in ("ja", "ko", "zh") else []
+    preload = "\n".join(f'<link rel="preload" href="/inter-800-{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
+    others = "\n".join(f'<meta property="og:locale:alternate" content="{TEXTS[c]["locale"]}">' for c in codes if c != code)
+    apple = f'\n<meta name="apple-itunes-app" content="app-id={SITE["appStoreId"]}">' if APPLE else ""
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(description)}">
+<link rel="canonical" href="{here}">
+{alternates(codes, page)}
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">{apple}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ProgressBar">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(description)}">
+<meta property="og:url" content="{here}">
+<meta property="og:locale" content="{t['locale']}">
+{others}
+<meta property="og:image" content="{URL}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ProgressBar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{preload}
+<link rel="stylesheet" href="{version('style.css')}">"""
+
+
+def structured(code):
+    t = TEXTS[code]
+    stores = [SITE["googlePlay"]] + ([APPLE] if APPLE else [])
+    game = {
+        "@type": ["VideoGame", "MobileApplication"],
+        "@id": f"{URL}/#game",
+        "name": "ProgressBar",
+        "alternateName": "Progressbar",
+        "description": t["short"],
+        "url": URL + path(code),
+        "image": f"{URL}/icon-512.png",
+        "genre": "Puzzle",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Android, iOS" if APPLE else "Android",
+        "gamePlatform": ["Android", "iOS"] if APPLE else ["Android"],
+        "playMode": "https://schema.org/SinglePlayer",
+        "inLanguage": [TEXTS[c]["lang"] for c in LANGUAGES],
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
+        "downloadUrl": stores if len(stores) > 1 else stores[0],
+        "sameAs": stores + [SITE["gameCode"]],
+        "author": {"@type": "Person", "name": "BastLast", "url": "https://github.com/BastLast"},
+    }
+    site = {"@type": "WebSite", "@id": f"{URL}/#site", "name": "ProgressBar", "url": f"{URL}/",
+            "inLanguage": [TEXTS[c]["lang"] for c in LANGUAGES], "about": {"@id": f"{URL}/#game"}}
+    data = json.dumps({"@context": "https://schema.org", "@graph": [game, site]}, ensure_ascii=False)
+    return f'<script type="application/ld+json">{data.replace("</", "<\\/")}</script>'
+
+
+def stores(t):
+    play = f"""<a class="store" href="{SITE['googlePlay']}&amp;hl={t['lang']}">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.6v18.8L20.5 12z"/></svg>
+<span><small>Android</small> Google Play</span></a>"""
+    phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.5" width="12" height="21" rx="3"/></svg>'
+    if APPLE:
+        apple = f'<a class="store" href="{APPLE}">{phone}<span><small>iPhone, iPad</small> App Store</span></a>'
+    else:
+        apple = f'<p class="store later">{phone}<span><small>{escape(t["soon"])}</small> App Store</span></p>'
+    return f'<div class="stores">{play}{apple}</div>'
+
+
+def languages(code, codes, page=""):
+    return "".join(
+        f'<li><a href="{path(c, page)}" hreflang="{TEXTS[c]["lang"]}" lang="{TEXTS[c]["lang"]}"'
+        f'{" aria-current=\"page\"" if c == code else ""}>{TEXTS[c]["name"]}</a></li>' for c in codes)
+
+
+def top(code, codes, page=""):
+    t = TEXTS[code]
+    # The home page already says its name, in much bigger letters
+    brand = f'<p class="brand"><a href="{path(code)}">ProgressBar</a></p>\n' if page else ""
+    return f"""<a class="skip" href="#content">{escape(t['skip'])}</a>
+<header class="top">
+{brand}<a class="mine" hidden></a>
+<details class="languages">
+<summary><span class="hidden">{escape(t['languages'])}: </span>{t['name']}</summary>
+<ul>{languages(code, codes, page)}</ul>
+</details>
+</header>"""
+
+
+def foot(code):
+    t = TEXTS[code]
+    e = {k: escape(v) for k, v in t.items() if isinstance(v, str)}
+    english = "" if code in PAPERS else ' hreflang="en"'
+    return f"""<footer>
+<p class="idea"><a href="{SITE['discord']}">{e['idea']}</a></p>
+<ul>
+<li><a href="{paper(code, 'privacy')}"{english}>{e['privacy']}</a></li>
+<li><a href="{paper(code, 'support')}"{english}>{e['support']}</a></li>
+<li><a href="{SITE['gameCode']}">{e['code']}</a></li>
+<li><a href="{SITE['siteCode']}">{e['site_code']}</a></li>
+</ul>
+</footer>"""
+
+
+def phone(number, extra=""):
+    return f'<span class="screen" aria-hidden="true"><b>{number}</b><i class="bar"><i></i></i>{extra}</span>'
+
+
+def home(code):
+    t = TEXTS[code]
+    e = {k: escape(v) for k, v in t.items() if isinstance(v, str)}
+    facts = "".join(f"<li>{escape(f)}</li>" for f in t["facts"])
+    crownicles = SITE["crownicles"].get(code, SITE["crownicles"]["other"])
+    name, _, kind = re.match(r"(Crownicles)([,，、]\s*)(.*)", t["crown"]).groups()
+    return f"""{head(code, t['title'], f"{t['short']} {t['free']}", LANGUAGES)}
+{structured(code)}
+<script>document.documentElement.classList.add("js")</script>
+<script src="{version('play.js')}" defer></script>
+</head>
+<body>
+{top(code, LANGUAGES)}
+<main id="content">
+
+<section class="hero" data-way="press" style="--c:var(--yellow)">
+<div class="ink">
+<h1>ProgressBar</h1>
+<p class="lead">{e['short']}</p>
+</div>
+<div class="act">
+{stores(t)}
+<button class="key" type="button">{e['press']}</button>
+</div>
+</section>
+
+<section data-way="shake" style="--c:var(--coral);--tint:var(--violet)">
+<div class="ink"><h2>{e['shake']}</h2></div>
+<button class="phone" type="button" aria-label="18. {e['shake']}">{phone(18)}</button>
+</section>
+
+<section data-way="turn" style="--c:var(--blue);--tint:var(--yellow)">
+<div class="ink"><h2>{e['turn']}</h2></div>
+<button class="phone" type="button" aria-pressed="false" aria-label="27. {e['turn']}">{phone(27)}</button>
+</section>
+
+<section data-way="nothing" style="--c:var(--pink);--tint:var(--pink)">
+<div class="ink"><h2>{e['nothing']}</h2></div>
+<div class="phone">{phone(20, '<span class="plus">+</span>')}</div>
+</section>
+
+<section class="facts" style="--c:var(--green)">
+<div class="ink">
+<h2>{e['intro']}</h2>
+<p class="lead">{e['how']}</p>
+<ul>{facts}</ul>
+<p>{e['sensor']}</p>
+</div>
+</section>
+
+<section class="crownicles" style="--c:var(--violet)">
+<div class="ink">
+<p class="lead">{e['same']}</p>
+<h2>{name}</h2>
+<p class="lead kind">{escape(kind)}</p>
+<p>{e['crown_text']}</p>
+</div>
+<div class="act">
+<a class="store" href="{crownicles}"><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy"><span>{e['crown_cta']}</span></a>
+</div>
+</section>
+
+<section class="total" style="--c:var(--orange)">
+<div class="ink">
+<h2><span class="percent" aria-hidden="true">100 %</span>
+<span class="todo">{e['page_bar']}</span><span class="done">{e['full']}</span></h2>
+</div>
+<div class="act">{stores(t)}</div>
+</section>
+
+</main>
+{foot(code)}
+<div class="page" role="progressbar" aria-label="{e['progress']}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<p class="hidden" role="status"></p>
+</body>
+</html>
+"""
+
+
+def article(code, page):
+    """A page written in pages/<page>.<language>.html, its first line being its description."""
+    first, body = (HERE / "pages" / f"{page}.{code}.html").read_text().split("\n", 1)
+    title = re.search(r"<h1>(.*?)</h1>", body).group(1)
+    return f"""{head(code, f"{title} · ProgressBar", first, PAPERS, page)}
+</head>
+<body class="paper">
+{top(code, PAPERS, page)}
+<main id="content">
+{body.strip()}
+</main>
+{foot(code)}
+</body>
+</html>
+"""
+
+
+def lost():
+    t = TEXTS["en"]
+    page = head("en", "404 · ProgressBar", t["short"], ["en"])
+    page = re.sub(r'<link rel="(canonical|alternate)".*\n', "", page).replace(
+        '<meta name="theme', '<meta name="robots" content="noindex">\n<meta name="theme', 1)
+    return f"""{page}
+</head>
+<body>
+{top('en', LANGUAGES)}
+<main id="content">
+<section class="lost" style="--c:var(--coral);--p:40.4%">
+<div class="ink"><h1>40.4 %</h1><p class="lead">This page never finished loading.<br><span lang="fr">Cette page n’a jamais fini de charger.</span></p></div>
+<div class="act"><a class="store" href="/"><span>ProgressBar</span></a></div>
+</section>
+</main>
+</body>
+</html>
+"""
+
+
+def sitemap(pages):
+    # The day of the last commit, not of the build
+    day = subprocess.run(["git", "log", "-1", "--format=%cs"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    day = day or datetime.date.today().isoformat()
+    urls = ""
+    for code, page, codes in pages:
+        links = "".join(f'<xhtml:link rel="alternate" hreflang="{TEXTS[c]["lang"]}" href="{URL}{path(c, page)}"/>' for c in codes)
+        links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{URL}{path("en", page)}"/>'
+        urls += f"<url><loc>{URL}{path(code, page)}</loc><lastmod>{day}</lastmod>{links}</url>\n"
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
+
+
+def main():
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.copytree(HERE / "static", OUT)
+    pages = [(code, "", LANGUAGES) for code in LANGUAGES]
+    pages += [(code, page, PAPERS) for page in ("privacy", "support") for code in PAPERS]
+    for code, page, _ in pages:
+        folder = OUT / path(code, page).strip("/")
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "index.html").write_text(article(code, page) if page else home(code))
+    (OUT / "404.html").write_text(lost())
+    (OUT / "sitemap.xml").write_text(sitemap(pages))
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}/sitemap.xml\n")
+    print(f"{len(pages)} pages in {OUT}")
+
+
+if __name__ == "__main__":
+    main()
