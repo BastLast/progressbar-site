@@ -74,7 +74,7 @@ html:not(.js) :is(.key, .page) { display: none; }
 .phone { display: block; align-self: center; width: min(86vw, 62rem, 110svh); perspective: 1600px; }
 button.phone { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
 button.phone:active { cursor: grabbing; }
-:is([data-way=rain], [data-way=cat], [data-way=basket]) .phone { cursor: pointer; }
+:is([data-way=cat], [data-way=basket]) .phone { cursor: pointer; }
 .phone:focus-visible { outline-offset: 1.4rem; border-radius: 3rem; }
 .screen { position: relative; display: flex; flex-direction: column; align-items: center; aspect-ratio: 20 / 9; padding: 7% 7% 0; background: #000; color: #fff; border: clamp(8px, 1.3vw, 16px) solid #17171a; border-radius: clamp(1.7rem, 5vw, 4rem); box-shadow: 0 0 0 2px #3a3a40; transform: translateX(var(--x, 0)) rotate(var(--r, -3deg)); }
 .screen b { font-weight: 800; font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1; letter-spacing: -.05em; }
@@ -86,7 +86,7 @@ button.phone:active { cursor: grabbing; }
 [data-way=turn] .over .screen { transform: rotate(-3deg) rotateY(var(--y, 180deg)); }
 [data-way=turn] .held .screen { transition: none; }
 /* These can be pulled in any direction; the page still scrolls from anywhere else */
-.umbrella, .purr, .ball { touch-action: none; }
+.purr, .ball { touch-action: none; }
 [data-way=nothing] .screen { --r: 2deg; }
 .plus { flex: none; min-height: 0; display: grid; place-items: center; width: 13%; aspect-ratio: 1.6; margin-top: 7%; border-radius: 26%; background: var(--tint); color: var(--night); font-weight: 800; font-size: clamp(1rem, 2.4vw, 2rem); line-height: 1; }
 .no .bar { animation: no .4s; }
@@ -98,23 +98,11 @@ button.phone:active { cursor: grabbing; }
 .scene text { font-weight: 800; font-size: 125px; letter-spacing: -.05em; text-anchor: middle; fill: #fff; }
 .track { fill: var(--track); }
 .fill { fill: var(--tint); clip-path: inset(0 calc(100% - var(--g, 1) * 100%) 0 0 round 8px); }
-:is(.rain, .cat, .basket) :is(g, path) { transform-box: view-box; }
+:is(.cat, .basket) :is(g, path) { transform-box: view-box; }
 .js section:not(.seen) * { animation-play-state: paused !important; }
-[data-way=rain] .screen { --r: 2deg; }
 [data-way=basket] .screen { --r: 3deg; }
 [data-way=shake] .screen b { animation: tremble .5s linear infinite; }
 @keyframes tremble { 20%, 60% { transform: translateX(-3%); } 40%, 80% { transform: translateX(3%); } }
-
-.drops path { stroke: var(--tint); stroke-width: 3; stroke-linecap: round; opacity: .8; transform: translateY(var(--still)); animation: fall .9s linear infinite; }
-.shut .drops .dry { --end: 312px !important; }
-@keyframes fall { from { transform: translateY(-10px); } to { transform: translateY(var(--end)); } }
-.umbrella { transform-origin: 420px 290px; animation: sway 3s ease-in-out infinite; }
-.umbrella path { stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.umbrella .cloth path { fill: #000; }
-.umbrella .cloth path + path { fill: none; stroke-width: 3; }
-.cloth { transform-origin: 420px 137px; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
-.shut .cloth { transform: scale(.14, 2.1); }
-@keyframes sway { 50% { transform: rotate(3deg); } }
 
 .cat .part { fill: #fff; stroke: #000; stroke-width: 7; paint-order: stroke; }
 .cat .line, .cat .limb, .snore path { fill: none; stroke: #000; stroke-linecap: round; stroke-linejoin: round; }

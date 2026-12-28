@@ -1,6 +1,5 @@
-"""The levels of the game that no button can tell, drawn after those of the game (Level53, Level97 and Level60),
+"""The levels of the game that no button can tell, drawn after those of the game (Level97 and Level60),
 a little larger: a page is often read on a narrow phone."""
-import random
 
 
 def scene(name, number, x, bar, drawing):
@@ -9,23 +8,6 @@ def scene(name, number, x, bar, drawing):
 <rect class="track" x="59" y="{bar}" width="722" height="15" rx="7.5"/><rect class="fill" x="59" y="{bar}" width="722" height="15" rx="7.5"/>
 {drawing}
 </svg>"""
-
-
-def rain():
-    """What falls on the umbrella stops there, until it is folded."""
-    drops = ""
-    chance = random.Random(30)
-    for i in range(44):
-        x = 20 + 800 * (i + chance.random()) / 44
-        away = (x - 420) / 170
-        end = 209 - (1 - away * away) * 75 if abs(away) < 1 else 312 if 59 < x < 781 else 400
-        still = end * chance.random()
-        drops += (f'<path d="M{x:.0f} 0v-13" style="--end:{end:.0f}px;--still:{still:.0f}px;'
-                  f'animation-delay:-{chance.random():.2f}s"{" class=\'dry\'" if abs(away) < 1 else ""}/>')
-    return scene("rain", 30, 135, 315, f"""<g class="drops">{drops}</g>
-<g transform="translate(420 312) scale(1.3) translate(-420 -302)"><g class="umbrella"><path d="M420 127V286q0 12 10 12t10-12"/>
-<g class="cloth"><path fill="#000" d="M291 195Q420 79 549 195Q506 166 463 195Q420 166 377 195Q334 166 291 195Z"/>
-<path stroke-width="3" d="M420 137Q384 146 377 195M420 137Q456 146 463 195"/></g></g></g>""")
 
 
 def cat():

@@ -12,7 +12,7 @@
   const clamp = (value, max = 1) => Math.min(max, Math.max(0, value))
 
   // What scrolling alone gives to a section that asks for something
-  const GIVEN = { press: 38, shake: 22, turn: 22, rain: 22, cat: 22, basket: 22, nothing: 12 }
+  const GIVEN = { press: 38, shake: 22, turn: 22, cat: 22, basket: 22, nothing: 12 }
 
   function draw() {
     const height = innerHeight
@@ -160,11 +160,6 @@
     run()
   })
 
-  // The umbrella keeps the bar dry: once folded, the rain fills it
-  const rain = find("rain")
-  const wet = rain.querySelector(".phone")
-  gesture(wet, () => { wet.classList.toggle("shut"); run() })
-
   // The cat says no, until it does not
   const cat = find("cat")
   const asleep = cat.querySelector(".phone")
@@ -228,9 +223,7 @@
     if (lying) add(turn, passed / 2000)
     const waiting = inView(nothing) && done.get(nothing) < 1
     if (waiting && now - quiet > 700) add(nothing, passed / 5000)
-    const pouring = wet.classList.contains("shut") && done.get(rain) < 1
-    if (pouring) add(rain, passed / 3000)
-    clock = waiting || lying || pouring ? requestAnimationFrame(tick) : 0
+    clock = waiting || lying ? requestAnimationFrame(tick) : 0
   }
   new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) run() }, { threshold: [.1, .5, .6, .9] }).observe(nothing)
   addEventListener("scroll", () => { if (inView(nothing)) run() }, { passive: true })

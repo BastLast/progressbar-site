@@ -190,7 +190,6 @@ def home(code):
               f'<button class="phone" type="button" aria-label="11. {e["shake"]}">{phone(11)}</button>'),
         level("turn", "--c:var(--blue);--tint:var(--yellow)", e["turn"],
               f'<button class="phone" type="button" aria-pressed="false" aria-label="33. {e["turn"]}">{phone(33)}</button>'),
-        level("rain", "--c:var(--green);--tint:var(--blue)", "", drawn("rain")),
         level("cat", "--c:var(--violet);--tint:var(--pink)", "", drawn("cat", f'<span class="no-no" aria-hidden="true">{e["no"]}</span>')),
         level("basket", "--c:var(--pink);--tint:var(--violet)", "", drawn("basket")),
         level("nothing", "--c:var(--cream);--tint:var(--orange)", e["nothing"],
