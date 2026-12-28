@@ -8,10 +8,10 @@
   "facts": [
     "Her biri kendi fikrine sahip {n} bölüm",
     "Pusula, jiroskop, ışık veya pil kullanan bulmacalar",
-    "Takıldığında bir ipucu ve bölümü geçme imkânı",
+    "Takıldığında ipuçları ve bölüm atlamak için jetonlar",
     "Sevdiğin tüm bölümleri yeniden oyna",
     "Seçebileceğin üç görsel stil",
-    "Hesap yok, bağlantı yok, verilecek izin yok, veri toplama yok"
+    "Hesap yok, bağlantı yok, verilecek izin yok. İsteğe bağlı olan ve başta kapalı duran Google Play Games başarılarını açmadıkça hiçbir şey gönderilmez"
   ],
   "sensor": "Telefonunda bir sensör yoksa, ona ihtiyaç duyan bölüm atlanır.",
   "press": "Bas",

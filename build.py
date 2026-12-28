@@ -178,17 +178,17 @@ def home(code):
 
 <section data-way="shake" style="--c:var(--coral);--tint:var(--violet)">
 <div class="ink"><h2>{e['shake']}</h2></div>
-<button class="phone" type="button" aria-label="18. {e['shake']}">{phone(18)}</button>
+<button class="phone" type="button" aria-label="11. {e['shake']}">{phone(11)}</button>
 </section>
 
 <section data-way="turn" style="--c:var(--blue);--tint:var(--yellow)">
 <div class="ink"><h2>{e['turn']}</h2></div>
-<button class="phone" type="button" aria-pressed="false" aria-label="27. {e['turn']}">{phone(27)}</button>
+<button class="phone" type="button" aria-pressed="false" aria-label="33. {e['turn']}">{phone(33)}</button>
 </section>
 
 <section data-way="nothing" style="--c:var(--pink);--tint:var(--pink)">
 <div class="ink"><h2>{e['nothing']}</h2></div>
-<div class="phone">{phone(20, '<span class="plus">+</span>')}</div>
+<div class="phone">{phone(19, '<span class="plus">+</span>')}</div>
 </section>
 
 <section class="facts" style="--c:var(--green)">

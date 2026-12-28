@@ -8,10 +8,10 @@
   "facts": [
     "{n} levels, each with an idea of its own",
     "Puzzles that use the compass, the gyroscope, the light or the battery",
-    "A hint when you are stuck, and a way to skip a level",
+    "Hints when you are stuck, and tokens to skip a level",
     "All your favourite levels to play again",
     "Three looks to choose from",
-    "No account, no connection, no permission to grant and no data collected"
+    "No account, no connection and no permission to grant. Nothing is sent unless you turn on the Google Play Games achievements, which are optional and off to begin with"
   ],
   "sensor": "If your phone lacks a sensor, the level that needs it is skipped.",
   "press": "Press",

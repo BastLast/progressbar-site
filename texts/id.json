@@ -8,10 +8,10 @@
   "facts": [
     "{n} level, masing-masing dengan idenya sendiri",
     "Teka-teki dengan kompas, giroskop, cahaya, atau baterai",
-    "Petunjuk saat kamu buntu, dan pilihan untuk melewati level",
+    "Petunjuk saat kamu buntu, dan token untuk melewati level",
     "Semua level favoritmu bisa dimainkan lagi",
     "Tiga gaya visual untuk dipilih",
-    "Tanpa akun, tanpa koneksi, tanpa izin yang harus diberikan, dan tanpa pengumpulan data"
+    "Tanpa akun, tanpa koneksi, dan tanpa izin yang harus diberikan. Tidak ada yang dikirim selama kamu tidak mengaktifkan pencapaian Google Play Game, yang opsional dan awalnya mati"
   ],
   "sensor": "Jika ponselmu tidak punya suatu sensor, level yang membutuhkannya dilewati.",
   "press": "Tekan",

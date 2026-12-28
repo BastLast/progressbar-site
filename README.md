@@ -17,11 +17,11 @@ Everything is in `site.json`:
 - `levels`: the number of levels, written nowhere else;
 - `appStoreId`: `null` shows the App Store as “soon”, without a link. The number of the app (between quotes) turns it into a link and adds iOS to the structured data.
 
-Then read `texts/en.json` again: `facts` says what the game has, in each of the 14 languages (`texts/`). `pages/` holds the privacy and help pages, in English and French. For 2.0.0:
+Then, from the game:
 
-- take the texts of the 14 `store/*/fiche.txt` of the game again (achievements are optional but do send data);
-- help: skipping a level now costs a token, and everyone starts over (`SUPPORT.md` of the game);
-- privacy: achievements are no longer “coming”, and tokens are kept on the device (`PRIVACY.md` of the game).
+- `texts/`: take the 14 `store/*/fiche.txt` again (`{n}` stands for the number of levels);
+- `pages/`: the privacy and help pages, in English and French, follow its `PRIVACY.md` and `SUPPORT.md`;
+- `build.py`: the three phones of the home page show the place of their level in the game (`Levels.kt`), which moves when levels do.
 
 ## Google
 

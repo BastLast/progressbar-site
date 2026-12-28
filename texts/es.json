@@ -8,10 +8,10 @@
   "facts": [
     "{n} niveles, cada uno con su propia idea",
     "Enigmas que usan la brújula, el giroscopio, la luz o la batería",
-    "Una pista cuando te atascas, y la posibilidad de saltar un nivel",
+    "Pistas cuando te atascas, y fichas para saltar un nivel",
     "Todos tus niveles favoritos para repetir",
     "Tres estilos gráficos a elegir",
-    "Sin cuenta, sin conexión, sin permisos que conceder y sin recogida de datos"
+    "Sin cuenta, sin conexión y sin permisos que conceder. No se envía nada mientras no actives los logros de Google Play Juegos, opcionales y apagados al principio"
   ],
   "sensor": "Si a tu teléfono le falta un sensor, se salta el nivel que lo necesita.",
   "press": "Pulsa",

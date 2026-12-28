@@ -8,10 +8,10 @@
   "facts": [
     "{n} poziomów, każdy z własnym pomysłem",
     "Zagadki z użyciem kompasu, żyroskopu, światła lub baterii",
-    "Wskazówka, gdy utkniesz, i możliwość pominięcia poziomu",
+    "Wskazówki, gdy utkniesz, i żetony na pominięcie poziomu",
     "Wszystkie ulubione poziomy do ponownej gry",
     "Trzy style graficzne do wyboru",
-    "Bez konta, bez połączenia, bez uprawnień do przyznania i bez zbierania danych"
+    "Bez konta, bez połączenia i bez uprawnień do przyznania. Nic nie jest wysyłane, dopóki nie włączysz osiągnięć Gier Google Play: są opcjonalne i na początku wyłączone"
   ],
   "sensor": "Jeśli w telefonie brakuje czujnika, poziom, który go wymaga, jest pomijany.",
   "press": "Naciśnij",

@@ -8,10 +8,10 @@
   "facts": [
     "{n} níveis, cada um com sua própria ideia",
     "Enigmas que usam a bússola, o giroscópio, a luz ou a bateria",
-    "Uma dica quando você trava, e a opção de pular um nível",
+    "Dicas quando você trava, e fichas para pular um nível",
     "Todos os seus níveis favoritos para jogar de novo",
     "Três estilos visuais à escolha",
-    "Sem conta, sem conexão, sem permissões para conceder e sem coleta de dados"
+    "Sem conta, sem conexão e sem permissões para conceder. Nada é enviado enquanto você não ativar as conquistas do Google Play Games, opcionais e desligadas no início"
   ],
   "sensor": "Se faltar um sensor no seu celular, o nível que precisa dele é pulado.",
   "press": "Aperte",
