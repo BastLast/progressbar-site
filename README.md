@@ -23,6 +23,10 @@ Then read `texts/en.json` again: `facts` says what the game has, in each of the 
 - help: skipping a level now costs a token, and everyone starts over (`SUPPORT.md` of the game);
 - privacy: achievements are no longer “coming”, and tokens are kept on the device (`PRIVACY.md` of the game).
 
+## Google
+
+`static/google8bf5c1f1008e2c12.html` proves to the Search Console who owns the site: keep it.
+
 ## Languages
 
 English is at the root, the others at `/fr/`, `/de/`… The page offers visitors their language, it never sends them there by itself. A new language is a file in `texts/` and its code in `LANGUAGES` (`build.py`).
