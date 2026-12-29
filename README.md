@@ -23,9 +23,9 @@ Then, from the game:
 - `pages/`: the privacy and help pages, in English and French, follow its `PRIVACY.md` and `SUPPORT.md`;
 - `build.py` and `drawings.py`: the phones of the home page show the place of their level in the game (`Levels.kt`), which moves when levels do.
 
-## Google
+## Google and Bing
 
-`static/google8bf5c1f1008e2c12.html` proves to the Search Console who owns the site: keep it.
+`static/google8bf5c1f1008e2c12.html` proves to the Search Console who owns the site: keep it. `static/BingSiteAuth.xml` does the same for Bing.
 
 ## Languages
 
