@@ -132,6 +132,7 @@ button.phone:active { cursor: grabbing; }
 .crown:hover .kingdom { transform: scale(1.03); }
 .crown::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #2b1a22 0 27.5%, #2b1a2200 62%); }
 .ours { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.4rem; }
+.ours small { font-weight: 800; font-size: clamp(1.3rem, 2.8vw, 2.3rem); line-height: 1.2; letter-spacing: -.03em; color: #ffc83d; }
 .ours b { font-weight: 800; font-size: clamp(3.6rem, 12.5vw, 12rem); line-height: .95; letter-spacing: -.06em; margin-left: -.04em; }
 .ours > span { font-size: clamp(1.3rem, 2.8vw, 2.3rem); line-height: 1.2; letter-spacing: -.02em; }
 .ours > span::first-letter { text-transform: uppercase; }

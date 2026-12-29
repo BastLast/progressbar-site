@@ -232,7 +232,7 @@ def home(code):
 
 <a class="crown" href="{crownicles}">
 <img class="kingdom" src="/kingdom.webp" srcset="/kingdom-small.webp 800w, /kingdom.webp 1600w" sizes="max(100vw, 150svh)" width="1600" height="800" alt="" loading="lazy">
-<span class="ours"><b>{name}</b> <span>{escape(what)}</span> <i><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy">crownicles.com</i></span>
+<span class="ours"><small>{e['maker']}</small> <b>{name}</b> <span>{escape(what)}</span> <i><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy">crownicles.com</i></span>
 </a>
 
 </main>
