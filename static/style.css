@@ -126,9 +126,24 @@ button.phone:active { cursor: grabbing; }
 .net { fill: none; stroke: #b3b3b3; stroke-width: 2; }
 .rim { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
 
-.crown { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.4rem var(--side); background: var(--violet); color: var(--night); font-weight: 800; font-size: clamp(.85rem, 3.5vw, 1.6rem); line-height: 1.2; letter-spacing: -.03em; text-decoration: none; }
-.crown img { width: 2.8rem; height: 2.8rem; border-radius: .7rem; }
-.crown:hover span { text-decoration: underline; }
+/* The other game, in its own colours: the only place of the page that is not a bar */
+.crown { position: relative; display: flex; align-items: center; min-height: 88svh; overflow: clip; padding: 4rem var(--side); background: #2b1a22; color: #fff; text-decoration: none; }
+.kingdom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; left: 27%; transition: transform .8s cubic-bezier(.2, .8, .3, 1); }
+.crown:hover .kingdom { transform: scale(1.03); }
+.crown::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #2b1a22 0 27.5%, #2b1a2200 62%); }
+.ours { position: relative; z-index: 1; display: grid; justify-items: start; gap: 1.4rem; }
+.ours b { font-weight: 800; font-size: clamp(3.6rem, 12.5vw, 12rem); line-height: .95; letter-spacing: -.06em; margin-left: -.04em; }
+.ours > span { font-size: clamp(1.3rem, 2.8vw, 2.3rem); line-height: 1.2; letter-spacing: -.02em; }
+.ours > span::first-letter { text-transform: uppercase; }
+.ours > span { display: block; }
+.ours i { display: inline-flex; align-items: center; gap: .9rem; margin-top: .8rem; padding: .7rem 1.7rem .7rem .8rem; border-radius: 1.4rem; background: #ffc83d; color: #2b1a22; font-style: normal; font-weight: 800; font-size: clamp(1.25rem, 2vw, 1.6rem); letter-spacing: -.03em; }
+.crown:hover i { background: #fff; }
+.ours img { width: 3.2rem; height: 3.2rem; border-radius: .8rem; }
+@media (max-width: 40rem) {
+  .crown { align-items: flex-end; min-height: 92svh; padding-bottom: 3rem; }
+  .kingdom { left: 0; height: 72%; object-position: 50% 50%; }
+  .crown::after { background: linear-gradient(0deg, #2b1a22 0 32%, #2b1a2200 62%); }
+}
 
 .percent { font-weight: 800; letter-spacing: -.045em; font-size: clamp(6rem, 27vw, 24rem); line-height: .9; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .total h2 { font-size: clamp(1.9rem, 5vw, 4.4rem); line-height: 1.05; max-width: 19ch; }

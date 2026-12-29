@@ -183,6 +183,7 @@ def home(code):
     t = TEXTS[code]
     e = {k: escape(v) for k, v in t.items()}
     crownicles = SITE["crownicles"].get(code, SITE["crownicles"]["other"])
+    name, what = re.split(r"\s*[,、，]\s*", t["crown"], maxsplit=1)
     drawn = lambda name, extra="": (f'<button class="phone" type="button" aria-label="{e[name]}">'
                                     f'<span class="screen scene">{getattr(drawings, name)()}</span>{extra}</button>')
     levels = "\n\n".join([
@@ -229,7 +230,10 @@ def home(code):
 <div class="act">{play(t)}</div>
 </section>
 
-<a class="crown" href="{crownicles}"><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy"><span>{e['crown']}</span></a>
+<a class="crown" href="{crownicles}">
+<img class="kingdom" src="/kingdom.webp" srcset="/kingdom-small.webp 800w, /kingdom.webp 1600w" sizes="max(100vw, 150svh)" width="1600" height="800" alt="" loading="lazy">
+<span class="ours"><b>{name}</b> <span>{escape(what)}</span> <i><img src="/crownicles.png" width="96" height="96" alt="" loading="lazy">crownicles.com</i></span>
+</a>
 
 </main>
 {foot(code, menu(code, LANGUAGES))}

@@ -34,3 +34,5 @@ English is at the root, the others at `/fr/`, `/de/`… The root opens in the la
 ## Credits
 
 The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License 1.1 (`static/inter-license.txt`), cut down to the letters used here.
+
+The throne room of Crownicles (`static/kingdom*.webp`) is by macrovector, on Freepik, as on [crownicles.com](https://crownicles.com).
