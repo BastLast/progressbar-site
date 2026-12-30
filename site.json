@@ -2,7 +2,7 @@
   "url": "https://progressbar.bastlast.com",
   "levels": 100,
   "googlePlay": "https://play.google.com/store/apps/details?id=com.bastlast.progressbar",
-  "appStoreId": null,
+  "appStoreId": "6853058383",
   "crownicles": { "fr": "https://crownicles.com/", "other": "https://crownicles.com/en/" },
   "gameCode": "https://github.com/BastLast/ProgressBar"
 }
