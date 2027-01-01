@@ -15,6 +15,7 @@ Every push to `main` builds the site and puts it online (`.github/workflows/site
 Everything is in `site.json`:
 
 - `levels`: the number of levels, written nowhere else;
+- `fdroid`: `null` shows F-Droid as “soon”, without a link; the address of its page, `https://f-droid.org/packages/com.bastlast.progressbar/`, once it is online, makes it a link;
 - `appStoreId`: `null` shows the App Store as “soon”, without a link. The number of the app (between quotes) turns it into a link and adds iOS to the structured data.
 
 Then, from the game:
@@ -36,3 +37,5 @@ English is at the root, the others at `/fr/`, `/de/`… The root opens in the la
 The font is [Inter](https://github.com/rsms/inter), under the SIL Open Font License 1.1 (`static/inter-license.txt`), cut down to the letters used here.
 
 The throne room of Crownicles (`static/kingdom*.webp`) is by macrovector, on Freepik, as on [crownicles.com](https://crownicles.com).
+
+The logos of the shops (`logos.py`) are those of [Simple Icons](https://simpleicons.org), under CC0.

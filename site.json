@@ -3,6 +3,8 @@
   "levels": 100,
   "googlePlay": "https://play.google.com/store/apps/details?id=com.bastlast.progressbar",
   "appStoreId": "6853058383",
+  "fdroid": null,
+  "itch": "https://bastlast.itch.io/progressbar",
   "crownicles": { "fr": "https://crownicles.com/", "other": "https://crownicles.com/en/" },
   "discord": "https://discord.gg/UTjWH8NRvH",
   "gameCode": "https://github.com/BastLast/ProgressBar"

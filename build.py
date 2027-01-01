@@ -5,6 +5,7 @@ import datetime, hashlib, json, pathlib, re, shutil, subprocess
 from html import escape
 
 import drawings
+from logos import LOGOS
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "_site"
@@ -87,7 +88,7 @@ location.replace("/" + language + "/" + location.search)
 
 def structured(code):
     t = TEXTS[code]
-    stores = [SITE["googlePlay"]] + ([APPLE] if APPLE else [])
+    stores = [address for address in (SITE["googlePlay"], APPLE, SITE["fdroid"], SITE["itch"]) if address]
     game = {
         "@type": ["VideoGame", "MobileApplication"],
         "@id": f"{URL}/#game",
@@ -104,7 +105,7 @@ def structured(code):
         "inLanguage": [TEXTS[c]["lang"] for c in LANGUAGES],
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
-        "downloadUrl": stores if len(stores) > 1 else stores[0],
+        "downloadUrl": stores,
         "sameAs": stores + [SITE["gameCode"], SITE["discord"]],
         "author": {"@type": "Person", "name": "BastLast", "url": "https://github.com/BastLast"},
     }
@@ -114,19 +115,21 @@ def structured(code):
     return f'<script type="application/ld+json">{data.replace("</", "<\\/")}</script>'
 
 
+def store(name, address, soon=""):
+    """One of the shops, with its own logo; without an address, it is still to come."""
+    logo = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{LOGOS[name]}"/></svg>'
+    if address:
+        return f'<a class="store" href="{address}">{logo}<span>{name}</span></a>'
+    return f'<p class="store later">{logo}<span><small>{escape(soon)}</small> {name}</span></p>'
+
+
 def play(t):
-    return f"""<a class="store" href="{SITE['googlePlay']}&amp;hl={t['lang']}">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.6v18.8L20.5 12z"/></svg>
-<span>Google Play</span></a>"""
+    return store("Google Play", f"{SITE['googlePlay']}&amp;hl={t['lang']}")
 
 
 def stores(t):
-    phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="1.5" width="12" height="21" rx="3"/></svg>'
-    if APPLE:
-        apple = f'<a class="store" href="{APPLE}">{phone}<span>App Store</span></a>'
-    else:
-        apple = f'<p class="store later">{phone}<span><small>{escape(t["soon"])}</small> App Store</span></p>'
-    return f'<div class="stores">{play(t)}{apple}</div>'
+    return '<div class="stores">' + play(t) + "".join(store(name, address, t["soon"]) for name, address in (
+        ("App Store", APPLE), ("F-Droid", SITE["fdroid"]), ("itch.io", SITE["itch"]))) + "</div>"
 
 
 def languages(code, codes, page=""):
