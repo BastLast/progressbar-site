@@ -105,7 +105,7 @@ def structured(code):
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
         "downloadUrl": stores if len(stores) > 1 else stores[0],
-        "sameAs": stores + [SITE["gameCode"]],
+        "sameAs": stores + [SITE["gameCode"], SITE["discord"]],
         "author": {"@type": "Person", "name": "BastLast", "url": "https://github.com/BastLast"},
     }
     site = {"@type": "WebSite", "@id": f"{URL}/#site", "name": "ProgressBar", "url": f"{URL}/",
@@ -162,6 +162,7 @@ def foot(code, more=""):
 <ul>
 <li><a href="{paper(code, 'privacy')}"{english}>{e['privacy']}</a></li>
 <li><a href="{paper(code, 'support')}"{english}>{e['support']}</a></li>
+<li><a href="{SITE['discord']}">Discord</a></li>
 <li><a href="{SITE['gameCode']}">{e['code']}</a></li>
 </ul>
 {more}</footer>"""
