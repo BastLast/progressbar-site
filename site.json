@@ -4,7 +4,7 @@
   "googlePlay": "https://play.google.com/store/apps/details?id=com.bastlast.progressbar",
   "appStoreId": "6853058383",
   "fdroid": null,
-  "obtainium": "https://github.com/BastLast/ProgressBar#which-apk",
+  "obtainium": "https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.bastlast.progressbar%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FBastLast%2FProgressBar%22%2C%22author%22%3A%22BastLast%22%2C%22name%22%3A%22ProgressBar%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%20%5C%22-foss%5C%5C%5C%5C.apk%24%5C%22%7D%22%7D",
   "itch": "https://bastlast.itch.io/progressbar",
   "crownicles": { "fr": "https://crownicles.com/", "other": "https://crownicles.com/en/" },
   "discord": "https://discord.gg/UTjWH8NRvH",
