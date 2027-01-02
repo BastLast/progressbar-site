@@ -11,9 +11,13 @@
   "no": "No.",
   "basket": "A ball lying on the bar, and a net under the zero",
   "nothing": "Or do nothing at all.",
+  "hard": "One mistake breaks the bar.",
+  "hardly": "The same {n} levels, each with one cruel rule. The fewest broken bars wins, and your result can be shared as a picture.",
+  "make": "Level 101 will be yours.",
+  "making": "Make your own levels, then share them with a code of six characters, between Android and iPhone.",
   "soon": "Soon",
   "full": "Well done, every bar is full!",
-  "free": "Free on Google Play.",
+  "free": "Free on Google Play and the App Store.",
   "maker": "From the same maker",
   "crown": "Crownicles, a medieval adventure game",
   "privacy": "Privacy",
@@ -21,6 +25,6 @@
   "code": "Code of the game",
   "languages": "Languages",
   "skip": "Skip to content",
-  "title": "ProgressBar, a hands-on puzzle game for Android",
+  "title": "ProgressBar, a hands-on puzzle game for Android and iPhone",
   "progress": "Progress on this page"
 }

@@ -11,9 +11,13 @@
   "no": "Hayır.",
   "basket": "Çubuğun üstünde bir top ve sıfırın altında bir file",
   "nothing": "Ya da hiçbir şey yapma.",
+  "hard": "Tek hatada çubuk kırılır.",
+  "hardly": "Aynı {n} bölüm, her birinde acımasız bir kural. En az çubuk kıran kazanır, sonucunu da resim olarak paylaşabilirsin.",
+  "make": "101. bölüm senin olacak.",
+  "making": "Kendi bölümlerini yap, altı karakterlik bir kodla paylaş: Android ile iPhone arasında da olur.",
   "soon": "Yakında",
   "full": "Bravo, bütün çubuklar doldu!",
-  "free": "Google Play’de ücretsiz.",
+  "free": "Google Play’de ve App Store’da ücretsiz.",
   "maker": "Aynı geliştiriciden",
   "crown": "Crownicles, bir Orta Çağ macera oyunu",
   "privacy": "Gizlilik",
@@ -21,6 +25,6 @@
   "code": "Oyunun kodu",
   "languages": "Diller",
   "skip": "İçeriğe geç",
-  "title": "ProgressBar, Android için ellerinle çözeceğin bir bulmaca",
+  "title": "ProgressBar, Android ve iPhone için ellerinle çözeceğin bir bulmaca",
   "progress": "Bu sayfadaki ilerleme"
 }

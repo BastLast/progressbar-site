@@ -1,5 +1,5 @@
-"""The levels of the game that no button can tell, drawn after those of the game (Level97 and Level60),
-a little larger: a page is often read on a narrow phone."""
+"""The screens of the game shown on the home page. The cat is drawn here, to breathe and to wake up; the others are
+pictures taken in the game."""
 
 
 def scene(name, number, x, bar, drawing):
@@ -24,8 +24,33 @@ def cat():
 <g class="snore"><path d="M96-66h9l-9 11h9"/><path d="M100-86h12l-12 14h12"/></g></g></g>""")
 
 
+def picture(name, over=""):
+    """A level as the game draws it (static/<name>.webp, see the README), with what moves here drawn over it."""
+    return f"""<svg class="{name}" viewBox="0 0 840 378" aria-hidden="true">
+<image href="/{name}.webp" width="840" height="378"/>
+{over}
+</svg>"""
+
+
+def shake():
+    """What is in the bottle, all around its label."""
+    return picture("level-12", """<path class="fill" fill-rule="evenodd" d="M75 132H624C655 132 655 149 692 149H743V172H692C655 172 655 190 624 190H75Q59 190 59 174V148Q59 132 75 132ZM140 136V187H233V136Z"/>""")
+
+
+def turn():
+    """The bar goes behind the fox."""
+    return picture("level-37", '<path class="fill" d="M66.5 153H328V168H66.5A7.5 7.5 0 0 1 66.5 153ZM512 153H773.5A7.5 7.5 0 0 1 773.5 168H512Z"/>')
+
+
 def basket():
-    net = "".join(f"M{448 + k * 11} 126L{448 + b * 9.5:.1f} 139L{448 + k * 7.7:.1f} 153"
-                  for k in range(-2, 3) for b in (max(-2, k - .5), min(2, k + .5)))
-    return scene("basket", 80, 420, 290, f"""<g transform="translate(448 126) scale(1.7) translate(-442 -112)"><path class="net" d="{net}"/><path class="rim" d="M425 126H471"/></g>
-<g class="ball"><circle r="32"/><path d="M-32 0H32M0-32V32M-22-23Q-5 0-22 23M22-23Q5 0 22 23"/></g>""")
+    return picture("level-80", """<path class="fill" d="M66.5 153H773.5A7.5 7.5 0 0 1 773.5 168H66.5A7.5 7.5 0 0 1 66.5 153Z"/>
+<g class="ball"><circle r="26"/><path d="M-26 0H26M0-26V26M-18-19Q-4 0-18 19M18-19Q4 0 18 19"/></g>""")
+
+
+def hardcore():
+    """A bar breaks over it, as at each fall in the game."""
+    return picture("hardcore", """<g class="broken"><path d="M-3-12L5-3L-4 4L2 12H-330A12 12 0 0 1-330-12Z"/><path d="M-3-12L5-3L-4 4L2 12H330A12 12 0 0 0 330-12Z"/></g>""")
+
+
+def workshop(code):
+    return picture(f"workshop-{code}")

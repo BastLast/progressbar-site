@@ -11,9 +11,13 @@
   "no": "Nein.",
   "basket": "Ein Ball auf dem Balken und ein Netz unter der Null",
   "nothing": "Oder tu einfach gar nichts.",
+  "hard": "Ein Fehler, und der Balken bricht.",
+  "hardly": "Dieselben {n} Level, jedes mit einer grausamen Regel. Wer die wenigsten Balken zerbricht, gewinnt, und dein Ergebnis lässt sich als Bild teilen.",
+  "make": "Level 101 ist deins.",
+  "making": "Bau eigene Level und teile sie mit einem Code aus sechs Zeichen, zwischen Android und iPhone.",
   "soon": "Bald",
   "full": "Bravo, alle Balken sind voll!",
-  "free": "Kostenlos bei Google Play.",
+  "free": "Kostenlos bei Google Play und im App Store.",
   "maker": "Vom selben Entwickler",
   "crown": "Crownicles, ein mittelalterliches Abenteuerspiel",
   "privacy": "Datenschutz",
@@ -21,6 +25,6 @@
   "code": "Code des Spiels",
   "languages": "Sprachen",
   "skip": "Zum Inhalt springen",
-  "title": "ProgressBar, ein Rätselspiel zum Anfassen für Android",
+  "title": "ProgressBar, ein Rätselspiel zum Anfassen für Android und iPhone",
   "progress": "Fortschritt auf dieser Seite"
 }

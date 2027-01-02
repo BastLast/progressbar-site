@@ -11,9 +11,13 @@
   "no": "Nee.",
   "basket": "Een bal op de balk, en een net onder de nul",
   "nothing": "Of doe helemaal niets.",
+  "hard": "Eén fout en de balk breekt.",
+  "hardly": "Dezelfde {n} levels, elk met één wrede regel. Wie de minste balken breekt, wint, en je resultaat deel je als afbeelding.",
+  "make": "Level 101 wordt van jou.",
+  "making": "Maak je eigen levels en deel ze met een code van zes tekens, tussen Android en iPhone.",
   "soon": "Binnenkort",
   "full": "Bravo, alle balken zijn vol!",
-  "free": "Gratis op Google Play.",
+  "free": "Gratis op Google Play en in de App Store.",
   "maker": "Van dezelfde maker",
   "crown": "Crownicles, een middeleeuws avonturenspel",
   "privacy": "Privacy",
@@ -21,6 +25,6 @@
   "code": "Code van het spel",
   "languages": "Talen",
   "skip": "Naar de inhoud",
-  "title": "ProgressBar, een puzzelspel om aan te pakken voor Android",
+  "title": "ProgressBar, een puzzelspel om aan te pakken voor Android en iPhone",
   "progress": "Voortgang op deze pagina"
 }

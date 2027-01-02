@@ -1,20 +1,30 @@
-ProgressBar ne collecte rien par défaut : ni compte, ni publicité, ni mesure d’audience. Ce qui reste sur votre appareil, et ce qu’envoient les succès facultatifs.
+ProgressBar ne collecte rien par défaut : ni compte, ni publicité, ni mesure d’audience. Ce qui reste sur votre appareil, et ce qu’envoient les succès, les classements et les niveaux partagés.
 <h1>Confidentialité</h1>
 <p><strong>Par défaut, ProgressBar ne collecte rien et n’envoie rien.</strong> Pas de compte, pas de publicité, pas de mesure d’audience.</p>
 <h2>Ce qui reste sur votre appareil</h2>
-<p>Votre progression, vos jetons, votre style et le compte de vos succès. Le jeu lit les capteurs (mouvement, boussole, lumière, proximité, batterie…) pour savoir si un niveau est gagné, et n’en garde aucun relevé.</p>
-<p>Supprimer le jeu efface tout. Si vous avez activé la sauvegarde de votre appareil (Google ou iCloud), elle peut contenir ces données, comme pour vos autres applications.</p>
-<h2>Les succès, si vous les activez</h2>
-<p>Ils sont facultatifs et éteints au départ. Une fois allumés :</p>
+<p>Votre progression, vos jetons, votre style, le compte de vos succès, vos records et les niveaux que vous fabriquez ou recevez. Le jeu lit les capteurs (mouvement, boussole, lumière, proximité, batterie…) pour savoir si un niveau est gagné, et n’en garde aucun relevé. Supprimer le jeu efface tout. Si vous avez activé la sauvegarde de votre appareil (Google ou iCloud), elle peut contenir ces données, comme pour vos autres applications.</p>
+<h2>Les succès et les classements, si vous les activez</h2>
+<p>Sur Google Play et l’App Store, ils sont facultatifs et éteints au départ. Une fois allumés :</p>
 <ul>
-<li><strong>Google Play Games</strong> (Android) : Google reçoit vos succès et leur avancement, liés à votre profil de joueur (pseudo, avatar), ainsi que des statistiques d’usage et des diagnostics de son service. Voir <a href="https://developer.android.com/games/pgs/data-collection">ce que Google collecte</a> et <a href="https://policies.google.com/privacy?hl=fr">ses règles de confidentialité</a>.</li>
-<li><strong>Game Center</strong> (iPhone et iPad) : Apple reçoit vos succès et leur avancement, liés à votre compte Apple, ainsi que votre activité dans Game Center. Voir <a href="https://www.apple.com/legal/privacy/data/fr/game-center/">Game Center et confidentialité</a>.</li>
+<li><strong>Google Play Games</strong> (Android) : Google reçoit vos succès, leur avancement et vos résultats classés (speedrun, mode HARDCORE), liés à votre profil de joueur (pseudo, avatar), ainsi que des statistiques d’usage et des diagnostics de son service. Voir <a href="https://developer.android.com/games/pgs/data-collection">ce que Google collecte</a> et <a href="https://policies.google.com/privacy?hl=fr">ses règles de confidentialité</a>.</li>
+<li><strong>Game Center</strong> (iPhone et iPad) : Apple reçoit vos succès, leur avancement et vos résultats classés (speedrun, mode HARDCORE), liés à votre compte Apple, ainsi que votre activité dans Game Center. Voir <a href="https://www.apple.com/legal/privacy/data/fr/game-center/">Game Center et confidentialité</a>.</li>
 </ul>
-<p>Selon les réglages de votre profil, d’autres joueurs peuvent voir vos succès. Éteignez l’interrupteur dans les Réglages du jeu et plus rien n’est envoyé ; ce qui l’a déjà été se gère dans votre profil Google Play Games ou Game Center.</p>
+<p>Selon les réglages de votre profil, d’autres joueurs peuvent voir vos succès et vos résultats. Éteignez l’interrupteur dans les Réglages du jeu et plus rien n’est envoyé ; ce qui l’a déjà été se gère dans votre profil Google Play Games ou Game Center.</p>
+<h2>Les niveaux que vous partagez</h2>
+<p>Rien ne part tant que vous ne partagez pas un niveau ou ne tapez pas le code d’un niveau. Le jeu parle alors à <code>levels.bastlast.com</code>, un petit serveur de l’auteur, hébergé par Cloudflare.</p>
+<ul>
+<li><strong>Ce qui part :</strong> le niveau ou la chaîne (les objets, les règles et des mots pris dans une liste, aucun texte libre), ou le code que vous tapez, signalez ou retirez. Ni nom, ni compte, ni identifiant de votre appareil.</li>
+<li><strong>Ce que le serveur garde :</strong> le niveau, son code, le jour de l’envoi, le nombre de signalements et l’empreinte de la clé qui permet de le retirer. Toute personne qui a le code peut recevoir le niveau.</li>
+<li><strong>Votre adresse IP :</strong> elle n’est jamais enregistrée par ce serveur. Pour limiter les abus, il en garde une empreinte, avec le nombre d’envois et les niveaux signalés du jour ; le tout est effacé la nuit suivante, peu après minuit (UTC). Cloudflare, comme tout hébergeur, voit passer cette adresse : voir <a href="https://www.cloudflare.com/fr-fr/privacypolicy/">ses règles de confidentialité</a>.</li>
+<li><strong>Retirer un niveau :</strong> touchez « Ne plus partager », et il est effacé du serveur. Il peut encore être reçu pendant 5 minutes, et les sauvegardes le gardent 7 jours. Ceux qui l’ont déjà reçu le gardent. Il reste au serveur le code, le jour, le nombre de signalements et l’empreinte de la clé, pour ne jamais redonner ce code ; si le niveau avait été masqué, une empreinte du niveau aussi. La clé n’existe que sur votre appareil : ne plus partager un niveau se fait avant de le supprimer, ou de supprimer le jeu.</li>
+<li><strong>Signaler un niveau :</strong> au bout de trois signalements, il est masqué, et l’auteur du jeu peut le regarder.</li>
+</ul>
+<h2>La version de F-Droid</h2>
+<p>Elle ne contient rien de Google : ses succès restent sur l’appareil, dans un écran du jeu, et rien n’est jamais envoyé.</p>
 <h2>Les magasins et les liens</h2>
 <p>Google Play et l’App Store fournissent au développeur des statistiques globales et des rapports de plantage, selon les réglages de votre appareil. Les liens du jeu (Crownicles, noter le jeu) ouvrent un site ou un magasin, qui a ses propres règles.</p>
 <h2>Ce site</h2>
 <p>Il ne dépose aucun cookie, n’a aucun traceur et ne charge rien ailleurs. Si vous choisissez une langue, seul votre navigateur la retient. Il est hébergé par GitHub Pages : comme tout hébergeur, GitHub reçoit l’adresse IP des visiteurs. Voir <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement">sa déclaration de confidentialité</a>.</p>
 <h2>Une question ?</h2>
-<p>Ouvrez une <a href="https://github.com/BastLast/ProgressBar/issues">issue sur GitHub</a>. Elle est publique : n’y mettez rien de personnel.</p>
-<p>Mise à jour : <time datetime="2026-12-28">28 décembre 2026</time>.</p>
+<p>Ouvrez une <a href="https://github.com/BastLast/ProgressBar/issues">issue</a>. Elle est publique : n’y mettez rien de personnel.</p>
+<p>Mise à jour : <time datetime="2027-01-02">2 janvier 2027</time>.</p>

@@ -1,20 +1,30 @@
-By default ProgressBar collects nothing: no account, no ads, no analytics. What stays on your device, and what the optional achievements send.
+ProgressBar collects nothing by default: no account, no ads, no analytics. What stays on your device, and what achievements, rankings and shared levels send.
 <h1>Privacy</h1>
 <p><strong>By default, ProgressBar collects nothing and sends nothing.</strong> No account, no ads, no analytics.</p>
 <h2>What stays on your device</h2>
-<p>Your progress, your tokens, your style and the count of your achievements. The game reads the sensors (motion, compass, light, proximity, battery…) to know whether a level is won, and keeps no record of them.</p>
-<p>Deleting the game erases everything. If you turned on the backup of your device (Google or iCloud), it may contain this data, as it does for your other apps.</p>
-<h2>Achievements, if you turn them on</h2>
-<p>They are optional and off to begin with. Once on:</p>
+<p>Your progress, your tokens, your style, the count of your achievements, your records and the levels you make or receive. The game reads the sensors (motion, compass, light, proximity, battery…) to know whether a level is won, and keeps no record of them. Deleting the game erases everything. If you turned on the backup of your device (Google or iCloud), it may contain this data, as it does for your other apps.</p>
+<h2>Achievements and rankings, if you turn them on</h2>
+<p>On Google Play and the App Store, they are optional and off to begin with. Once on:</p>
 <ul>
-<li><strong>Google Play Games</strong> (Android): Google receives your achievements and how far along they are, linked to your player profile (nickname, avatar), along with usage statistics and diagnostics of its service. See <a href="https://developer.android.com/games/pgs/data-collection">what Google collects</a> and <a href="https://policies.google.com/privacy?hl=en">its privacy policy</a>.</li>
-<li><strong>Game Center</strong> (iPhone and iPad): Apple receives your achievements and how far along they are, linked to your Apple Account, along with your activity in Game Center. See <a href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center &amp; Privacy</a>.</li>
+<li><strong>Google Play Games</strong> (Android): Google receives your achievements, how far along they are and your ranked results (speedrun, HARDCORE mode), linked to your player profile (nickname, avatar), along with usage statistics and diagnostics of its service. See <a href="https://developer.android.com/games/pgs/data-collection">what Google collects</a> and <a href="https://policies.google.com/privacy?hl=en">its privacy policy</a>.</li>
+<li><strong>Game Center</strong> (iPhone and iPad): Apple receives your achievements, how far along they are and your ranked results (speedrun, HARDCORE mode), linked to your Apple Account, along with your activity in Game Center. See <a href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center &amp; Privacy</a>.</li>
 </ul>
-<p>Depending on the settings of your profile, other players may see your achievements. Turn the switch off in the Settings of the game and nothing more is sent; what already was is managed in your Google Play Games or Game Center profile.</p>
+<p>Depending on the settings of your profile, other players may see your achievements and results. Turn the switch off in the Settings of the game and nothing more is sent; what already was is managed in your Google Play Games or Game Center profile.</p>
+<h2>The levels you share</h2>
+<p>Nothing is sent until you share a level or type the code of one. The game then speaks to <code>levels.bastlast.com</code>, a small server of the author's, hosted by Cloudflare.</p>
+<ul>
+<li><strong>What is sent:</strong> the level or the chain (its things, its rules and words taken from a list, no free text), or the code you type, report or take back. No name, no account, no identifier of your device.</li>
+<li><strong>What the server keeps:</strong> the level, its code, the day it was sent, how many times it was reported, and a fingerprint of the key that takes it back. Anyone who has the code can receive the level.</li>
+<li><strong>Your IP address:</strong> this server never writes it down. To limit abuse, it keeps a fingerprint of it, with how many levels were sent and which were reported that day; all of it is erased the following night, shortly after midnight (UTC). Cloudflare, like any host, sees this address go by: see <a href="https://www.cloudflare.com/privacypolicy/">its privacy policy</a>.</li>
+<li><strong>Taking a level back:</strong> press “Stop sharing” and it is erased from the server. It may still be received for 5 minutes, and backups hold it for 7 days. Those who already received it keep it. The server is left with the code, the day, the number of reports and the fingerprint of the key, so that this code is never given again; and, if the level had been hidden, a fingerprint of the level. The key is only on your device: stop sharing a level before you delete it, or the game.</li>
+<li><strong>Reporting a level:</strong> after three reports it is hidden, and the author of the game may look at it.</li>
+</ul>
+<h2>The version of F-Droid</h2>
+<p>It holds nothing of Google: its achievements stay on the device, in a screen of the game, and nothing is ever sent.</p>
 <h2>Stores and links</h2>
 <p>Google Play and the App Store give the developer overall statistics and crash reports, depending on the settings of your device. The links in the game (Crownicles, rate the game) open a website or a store, which has its own rules.</p>
 <h2>This site</h2>
 <p>It sets no cookies, has no trackers and loads nothing from anywhere else. If you choose a language, your browser remembers it, and nobody else. It is hosted by GitHub Pages: like any host, GitHub receives the IP address of visitors. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>.</p>
 <h2>A question?</h2>
-<p>Open an <a href="https://github.com/BastLast/ProgressBar/issues">issue on GitHub</a>. It is public: do not put anything personal in it.</p>
-<p>Last updated: <time datetime="2026-12-28">28 December 2026</time>.</p>
+<p>Open an <a href="https://github.com/BastLast/ProgressBar/issues">issue</a>. It is public: do not put anything personal in it.</p>
+<p>Last updated: <time datetime="2027-01-02">2 January 2027</time>.</p>

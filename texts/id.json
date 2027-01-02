@@ -11,9 +11,13 @@
   "no": "Tidak.",
   "basket": "Bola di atas bar, dan jaring di bawah angka nol",
   "nothing": "Atau jangan lakukan apa-apa.",
+  "hard": "Satu kesalahan, bilahnya patah.",
+  "hardly": "{n} level yang sama, masing-masing dengan satu aturan kejam. Yang paling sedikit mematahkan bilah menang, dan hasilnya bisa dibagikan sebagai gambar.",
+  "make": "Level 101 akan jadi milikmu.",
+  "making": "Buat levelmu sendiri, lalu bagikan dengan kode enam karakter, antara Android dan iPhone.",
   "soon": "Segera",
   "full": "Hebat, semua bilah sudah penuh!",
-  "free": "Gratis di Google Play.",
+  "free": "Gratis di Google Play dan App Store.",
   "maker": "Dari pembuat yang sama",
   "crown": "Crownicles, gim petualangan abad pertengahan",
   "privacy": "Privasi",
@@ -21,6 +25,6 @@
   "code": "Kode gim",
   "languages": "Bahasa",
   "skip": "Langsung ke isi",
-  "title": "ProgressBar, teka-teki Android yang dipecahkan dengan tangan",
+  "title": "ProgressBar, teka-teki Android dan iPhone yang dipecahkan dengan tangan",
   "progress": "Kemajuan di halaman ini"
 }
