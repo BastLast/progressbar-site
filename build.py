@@ -129,7 +129,8 @@ def play(t):
 
 def stores(t):
     return '<div class="stores">' + play(t) + "".join(store(name, address, t["soon"]) for name, address in (
-        ("App Store", APPLE), ("F-Droid", SITE["fdroid"]), ("itch.io", SITE["itch"]))) + "</div>"
+        ("App Store", APPLE), ("F-Droid", SITE["fdroid"]),
+        ("Obtainium", SITE["obtainium"]), ("itch.io", SITE["itch"]))) + "</div>"
 
 
 def languages(code, codes, page=""):

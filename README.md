@@ -16,6 +16,7 @@ Everything is in `site.json`:
 
 - `levels`: the number of levels, written nowhere else;
 - `fdroid`: `null` shows F-Droid as “soon”, without a link; the address of its page, `https://f-droid.org/packages/com.bastlast.progressbar/`, once it is online, makes it a link;
+- `obtainium`: where its button leads, the README of the game, which has one link for each APK of a release;
 - `appStoreId`: `null` shows the App Store as “soon”, without a link. The number of the app (between quotes) turns it into a link and adds iOS to the structured data.
 
 Then, from the game:
