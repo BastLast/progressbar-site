@@ -11,9 +11,12 @@
   "no": "いや。",
   "basket": "バーの上のボールと、ゼロの下のネット",
   "nothing": "あるいは、何もしない。",
+  "hard": "一度のミスで、バーが折れる。",
+  "make": "レベル101は、あなたが作る。",
+  "making": "自分のレベルを作って、6文字のコードで共有できます。AndroidとiPhoneの間でも。",
   "soon": "近日公開",
   "full": "おめでとう、すべてのバーが満タンです！",
-  "free": "Google Playで無料。",
+  "free": "Google PlayとApp Storeで無料。",
   "maker": "同じ作者のゲーム",
   "crown": "Crownicles、中世の冒険ゲーム",
   "privacy": "プライバシー",
@@ -21,6 +24,6 @@
   "code": "ゲームのコード",
   "languages": "言語",
   "skip": "本文へ移動",
-  "title": "ProgressBar、手で解くAndroidのパズルゲーム",
+  "title": "ProgressBar、手で解くAndroidとiPhoneのパズルゲーム",
   "progress": "このページの進み具合"
 }

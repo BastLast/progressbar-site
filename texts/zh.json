@@ -11,9 +11,12 @@
   "no": "不。",
   "basket": "进度条上有一个球，零的下面有一张网",
   "nothing": "或者什么都不做。",
+  "hard": "一次失误，进度条就断。",
+  "make": "第 101 关，由你来做。",
+  "making": "制作自己的关卡，用六位代码分享，Android 和 iPhone 之间也可以。",
   "soon": "即将推出",
   "full": "太棒了，所有进度条都满了！",
-  "free": "在 Google Play 免费下载。",
+  "free": "在 Google Play 和 App Store 免费下载。",
   "maker": "同一作者的作品",
   "crown": "Crownicles，一款中世纪冒险游戏",
   "privacy": "隐私",
@@ -21,6 +24,6 @@
   "code": "游戏代码",
   "languages": "语言",
   "skip": "跳到正文",
-  "title": "ProgressBar，一款 Android 动手解谜游戏",
+  "title": "ProgressBar，一款 Android 和 iPhone 动手解谜游戏",
   "progress": "本页进度"
 }

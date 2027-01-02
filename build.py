@@ -86,6 +86,16 @@ location.replace("/" + language + "/" + location.search)
 }})()</script>"""
 
 
+def device():
+    """Before anything is drawn: the shop of the visitor's own phone comes first. An iPad says it is a Mac, but has fingers."""
+    return """<script>(() => {
+const names = document.documentElement.classList, agent = navigator.userAgent
+names.add("js")
+if (/iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) names.add("apple")
+else if (/Android/.test(agent)) names.add("android")
+})()</script>"""
+
+
 def structured(code):
     t = TEXTS[code]
     stores = [address for address in (SITE["googlePlay"], APPLE, SITE["fdroid"], SITE["itch"]) if address]
@@ -119,7 +129,7 @@ def store(name, address, soon=""):
     """One of the shops, with its own logo; without an address, it is still to come."""
     logo = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{LOGOS[name]}"/></svg>'
     if address:
-        return f'<a class="store" href="{address}">{logo}<span>{name}</span></a>'
+        return f'<a class="store {name.split()[0].split(".")[0].lower()}" href="{address}">{logo}<span>{name}</span></a>'
     return f'<p class="store later">{logo}<span><small>{escape(soon)}</small> {name}</span></p>'
 
 
@@ -184,6 +194,15 @@ def level(way, colours, title, inside):
 </section>"""
 
 
+def news(name, colours, title, words, drawing):
+    """What the game has besides its levels, in the same few words."""
+    words = f'<p class="lead">{words}</p>' if words else ""
+    return f"""<section class="{name}" style="{colours}">
+<div class="ink"><h2>{title}</h2>{words}</div>
+<div class="phone">{drawing}</div>
+</section>"""
+
+
 def home(code):
     t = TEXTS[code]
     e = {k: escape(v) for k, v in t.items()}
@@ -193,20 +212,23 @@ def home(code):
                                     f'<span class="screen scene">{getattr(drawings, name)()}</span>{extra}</button>')
     levels = "\n\n".join([
         level("shake", "--c:var(--coral);--tint:var(--violet)", e["shake"],
-              f'<button class="phone" type="button" aria-label="11. {e["shake"]}">{phone(11)}</button>'),
+              f'<button class="phone" type="button" aria-label="12. {e["shake"]}">{phone(12)}</button>'),
         level("turn", "--c:var(--blue);--tint:var(--yellow)", e["turn"],
               f'<button class="phone" type="button" aria-pressed="false" aria-label="37. {e["turn"]}">{phone(37)}</button>'),
         level("cat", "--c:var(--violet);--tint:var(--pink)", "", drawn("cat", f'<span class="no-no" aria-hidden="true">{e["no"]}</span>')),
         level("basket", "--c:var(--pink);--tint:var(--violet)", "", drawn("basket")),
         level("nothing", "--c:var(--cream);--tint:var(--orange)", e["nothing"],
               f"""<div class="phone">{phone(19, '<span class="plus">+</span>')}</div>"""),
+        news("hard", "--c:var(--ember);--tint:var(--ember)", f'<small>HARDCORE</small>{e["hard"]}', "",
+             '<span class="screen" aria-hidden="true"><b>8</b><i class="broken"><i></i><i></i></i></span>'),
+        news("make", "--c:var(--green);--tint:var(--green)", e["make"], e["making"], phone(101, '<span class="plus">+</span>')),
     ])
     start = head(code, t['title'], f"{t['short']} {t['free']}", LANGUAGES)
     if code == "en":
         start = start.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + welcome(), 1)
     return f"""{start}
 {structured(code)}
-<script>document.documentElement.classList.add("js")</script>
+{device()}
 <script src="{version('language.js')}" defer></script>
 <script src="{version('play.js')}" defer></script>
 </head>
@@ -232,7 +254,7 @@ def home(code):
 <p class="percent" aria-hidden="true">100 %</p>
 <h2 class="done">{e['full']}</h2>
 </div>
-<div class="act">{play(t)}</div>
+<div class="act"><div class="stores both">{play(t)}{store("App Store", APPLE, t["soon"])}</div></div>
 </section>
 
 <a class="crown" href="{crownicles}">

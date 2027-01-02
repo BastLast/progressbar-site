@@ -11,9 +11,12 @@
   "no": "Non.",
   "basket": "Un ballon posé sur la barre, et un filet sous le zéro",
   "nothing": "Ou ne faites rien du tout.",
+  "hard": "Une erreur, et la barre casse.",
+  "make": "Le niveau 101 sera le vôtre.",
+  "making": "Fabriquez vos niveaux, puis partagez-les avec un code de six caractères, entre Android et iPhone.",
   "soon": "Bientôt",
   "full": "Bravo, toutes les barres sont pleines !",
-  "free": "Gratuit sur Google Play.",
+  "free": "Gratuit sur Google Play et l’App Store.",
   "maker": "Du même créateur",
   "crown": "Crownicles, un jeu d’aventure médiéval",
   "privacy": "Confidentialité",
@@ -21,6 +24,6 @@
   "code": "Code du jeu",
   "languages": "Langues",
   "skip": "Aller au contenu",
-  "title": "ProgressBar, un casse-tête à résoudre avec les mains sur Android",
+  "title": "ProgressBar, un casse-tête à résoudre avec les mains sur Android et iPhone",
   "progress": "Progression sur cette page"
 }

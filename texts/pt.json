@@ -11,9 +11,12 @@
   "no": "Não.",
   "basket": "Uma bola em cima da barra, e uma rede embaixo do zero",
   "nothing": "Ou não faça absolutamente nada.",
+  "hard": "Um erro e a barra quebra.",
+  "make": "O nível 101 será o seu.",
+  "making": "Crie os seus níveis e compartilhe com um código de seis caracteres, entre Android e iPhone.",
   "soon": "Em breve",
   "full": "Parabéns, todas as barras estão cheias!",
-  "free": "Grátis no Google Play.",
+  "free": "Grátis no Google Play e na App Store.",
   "maker": "Do mesmo criador",
   "crown": "Crownicles, um jogo de aventura medieval",
   "privacy": "Privacidade",
@@ -21,6 +24,6 @@
   "code": "Código do jogo",
   "languages": "Idiomas",
   "skip": "Ir para o conteúdo",
-  "title": "ProgressBar, um quebra-cabeça para resolver com as mãos no Android",
+  "title": "ProgressBar, um quebra-cabeça para resolver com as mãos no Android e no iPhone",
   "progress": "Progresso nesta página"
 }

@@ -11,9 +11,12 @@
   "no": "싫어요.",
   "basket": "막대 위의 공과 0 아래의 그물",
   "nothing": "아니면 아무것도 하지 마세요.",
+  "hard": "실수 한 번이면 바가 부러져요.",
+  "make": "레벨 101은 당신이 만들어요.",
+  "making": "나만의 레벨을 만들고 여섯 글자 코드로 공유하세요. Android와 iPhone 사이에서도 돼요.",
   "soon": "출시 예정",
   "full": "축하합니다, 모든 바가 가득 찼어요!",
-  "free": "Google Play에서 무료.",
+  "free": "Google Play와 App Store에서 무료.",
   "maker": "같은 제작자의 게임",
   "crown": "Crownicles, 중세 모험 게임",
   "privacy": "개인정보",
@@ -21,6 +24,6 @@
   "code": "게임 코드",
   "languages": "언어",
   "skip": "본문으로 건너뛰기",
-  "title": "ProgressBar, 손으로 푸는 Android 퍼즐 게임",
+  "title": "ProgressBar, 손으로 푸는 Android 및 iPhone 퍼즐 게임",
   "progress": "이 페이지의 진행도"
 }

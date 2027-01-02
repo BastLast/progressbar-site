@@ -10,7 +10,7 @@
 
 :root {
   --night: #0b0b0c; --track: #262626;
-  --yellow: #ffd23f; --coral: #ff6b5e; --blue: #4cc9f0; --green: #7ae582; --violet: #c49bff; --orange: #ff9f45; --pink: #ff8fc7; --cream: #f4f0e6;
+  --yellow: #ffd23f; --coral: #ff6b5e; --blue: #4cc9f0; --green: #7ae582; --violet: #c49bff; --orange: #ff9f45; --pink: #ff8fc7; --cream: #f4f0e6; --ember: #ff5a36;
   --side: max(5vw, env(safe-area-inset-left), env(safe-area-inset-right));
   --page: clamp(12px, 2vh, 20px);
   background: var(--night); color: #fff;
@@ -64,6 +64,9 @@ section { position: relative; display: flex; flex-direction: column; justify-con
 .store small { display: block; font-size: .95rem; font-weight: 500; letter-spacing: 0; }
 .store svg { width: 1.9rem; fill: currentColor; flex: none; }
 .store img { width: 3rem; height: 3rem; border-radius: .7rem; }
+/* On a phone, its own shop comes first and stands out; an iPhone has no use for those that install an APK */
+.apple .app, .android .google { order: -1; background: var(--night); color: #fff; }
+.apple :is(.obtainium, .itch, .f-droid, .later), .apple .both .google, .android .both .app { display: none; }
 a.store:hover { background: var(--night); color: #fff; border-color: #fff; }
 .later { background: var(--night); color: #fff; border: 3px dashed #ffffff8c; }
 
@@ -126,6 +129,19 @@ button.phone:active { cursor: grabbing; }
 .net { fill: none; stroke: #b3b3b3; stroke-width: 2; }
 .rim { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
 
+.hard small { display: block; margin-bottom: .4em; font-size: .34em; letter-spacing: 0; }
+.hard h2, .make h2 { font-size: clamp(2.6rem, 6.8vw, 7rem); max-width: 15ch; }
+.make .ink > * + * { margin-top: 1rem; }
+:is(.hard, .make) .phone { width: min(86vw, 62rem, 84svh); }
+.make .screen { --r: 2deg; }
+.make .bar { background: none; border: clamp(2px, .35vw, 5px) dashed #6d6d73; height: clamp(13px, 2vw, 28px); }
+.make .bar i { display: none; }
+/* As the game breaks it */
+.broken { display: flex; width: 100%; margin-top: 6%; }
+.broken i { flex: 1; height: clamp(9px, 1.5vw, 20px); background: var(--tint); }
+.broken i:first-child { border-radius: 99px 0 0 99px; clip-path: polygon(0 0, 98.5% 0, 100% 35%, 98% 65%, 99.5% 100%, 0 100%); transform: translate(-1%, 60%) rotate(-6deg); }
+.broken i:last-child { border-radius: 0 99px 99px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 1% 100%, 0 65%, 2% 35%); transform: translate(1%, 60%) rotate(6deg); }
+
 /* The other game, in its own colours: the only place of the page that is not a bar */
 .crown { position: relative; display: flex; align-items: center; min-height: 88svh; overflow: clip; padding: 4rem var(--side); background: #2b1a22; color: #fff; text-decoration: none; }
 .kingdom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; left: 27%; transition: transform .8s cubic-bezier(.2, .8, .3, 1); }
@@ -174,12 +190,15 @@ footer .languages ul { top: auto; bottom: calc(100% + .5rem); right: auto; left:
 
 @media (max-width: 40rem) {
   main > section:not(.hero) { min-height: 78svh; }
-  .phone { width: 92vw; }
+  .phone, :is(.hard, .make) .phone { width: 92vw; }
   .hero .act { flex-direction: column; align-items: stretch; gap: 1.8rem; }
   .hero { justify-content: flex-end; }
   .hero .stores { display: grid; grid-template-columns: 1fr 1fr; }
   .hero .store { padding: .7rem .7rem; font-size: 1.05rem; gap: .5rem; white-space: nowrap; }
   .hero .store svg { width: 1.3rem; }
+  .apple .hero .app, .android .hero .google { grid-column: 1 / -1; justify-content: center; min-height: 5rem; font-size: 1.5rem; }
+  .apple .hero .app svg, .android .hero .google svg { width: 1.9rem; }
+  .apple .hero .google { grid-column: 1 / -1; justify-content: center; }
 }
 @media (max-width: 21rem) { .hero .stores { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
