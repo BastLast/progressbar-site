@@ -195,10 +195,11 @@ def level(way, colours, title, inside):
 
 
 def news(name, colours, title, words, drawing):
-    """What the game has besides its levels: a picture, and a sentence or two."""
+    """What the game has besides its levels, in the same few words."""
+    words = f'<p class="lead">{words}</p>' if words else ""
     return f"""<section class="{name}" style="{colours}">
-<div class="ink"><h2>{title}</h2><p class="lead">{words}</p></div>
-<div class="phone"><span class="screen scene">{drawing}</span></div>
+<div class="ink"><h2>{title}</h2>{words}</div>
+<div class="phone">{drawing}</div>
 </section>"""
 
 
@@ -210,16 +211,17 @@ def home(code):
     drawn = lambda name, extra="": (f'<button class="phone" type="button" aria-label="{e[name]}">'
                                     f'<span class="screen scene">{getattr(drawings, name)()}</span>{extra}</button>')
     levels = "\n\n".join([
-        level("shake", "--c:var(--coral);--tint:var(--orange)", e["shake"],
-              f'<button class="phone" type="button" aria-label="12. {e["shake"]}"><span class="screen scene">{drawings.shake()}</span></button>'),
-        level("turn", "--c:var(--blue);--tint:var(--blue)", e["turn"],
-              f'<button class="phone" type="button" aria-pressed="false" aria-label="37. {e["turn"]}"><span class="screen scene">{drawings.turn()}</span></button>'),
+        level("shake", "--c:var(--coral);--tint:var(--violet)", e["shake"],
+              f'<button class="phone" type="button" aria-label="12. {e["shake"]}">{phone(12)}</button>'),
+        level("turn", "--c:var(--blue);--tint:var(--yellow)", e["turn"],
+              f'<button class="phone" type="button" aria-pressed="false" aria-label="37. {e["turn"]}">{phone(37)}</button>'),
         level("cat", "--c:var(--violet);--tint:var(--pink)", "", drawn("cat", f'<span class="no-no" aria-hidden="true">{e["no"]}</span>')),
-        level("basket", "--c:var(--pink);--tint:var(--green)", "", drawn("basket")),
+        level("basket", "--c:var(--pink);--tint:var(--violet)", "", drawn("basket")),
         level("nothing", "--c:var(--cream);--tint:var(--orange)", e["nothing"],
               f"""<div class="phone">{phone(19, '<span class="plus">+</span>')}</div>"""),
-        news("hard", "--c:var(--ember)", f'<small>HARDCORE</small>{e["hard"]}', e["hardly"], drawings.hardcore()),
-        news("make", "--c:var(--green)", e["make"], e["making"], drawings.workshop(code)),
+        news("hard", "--c:var(--ember);--tint:var(--ember)", f'<small>HARDCORE</small>{e["hard"]}', "",
+             '<span class="screen" aria-hidden="true"><b>8</b><i class="broken"><i></i><i></i></i></span>'),
+        news("make", "--c:var(--green);--tint:var(--green)", e["make"], e["making"], phone(101, '<span class="plus">+</span>')),
     ])
     start = head(code, t['title'], f"{t['short']} {t['free']}", LANGUAGES)
     if code == "en":

@@ -186,8 +186,8 @@
     flying = true
     if (!still.matches) {
       const at = (x, y, size = 1, offset) => ({ transform: `translate(${x}px, ${y}px) scale(${size})`, offset })
-      const arc = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => at(222 + 228 * i / 8, 337 - 229 * i / 8 - 300 * i / 8 * (1 - i / 8), 1 - .5 * i / 8, i / 8 * .7))
-      await ball.animate([...arc, at(450, 337, .8, .84), at(222, 337, 1, 1)], 1300).finished
+      const arc = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => at(150 + 307 * i / 8, 257 - 167 * i / 8 - 260 * i / 8 * (1 - i / 8), 1 - .55 * i / 8, i / 8 * .7))
+      await ball.animate([...arc, at(457, 257, .9, .82), at(150, 257, 1, 1)], 1300).finished
     }
     flying = false
     add(basket, 1 / 3)

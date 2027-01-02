@@ -85,6 +85,7 @@ button.phone:active { cursor: grabbing; }
 .bar, .bar i { display: block; height: clamp(9px, 1.5vw, 20px); border-radius: 99px; }
 .bar i { width: 100%; background: var(--tint); transform: translateX(calc(var(--g, 1) * 100% - 100%)); }
 [data-way=turn] .screen { transform: rotate(3deg) rotateY(var(--y, 0deg)); transition: transform .7s cubic-bezier(.3, 1.4, .5, 1); }
+[data-way=turn] b { transform: scaleX(-1); }
 [data-way=turn] .over .screen { transform: rotate(-3deg) rotateY(var(--y, 180deg)); }
 [data-way=turn] .held .screen { transition: none; }
 /* These can be pulled in any direction; the page still scrolls from anywhere else */
@@ -123,23 +124,23 @@ button.phone:active { cursor: grabbing; }
 .no-no { position: absolute; right: 2%; top: 4%; padding: .5em .8em; border-radius: 1.2em; background: #fff; color: var(--night); border: 4px solid var(--night); font-weight: 800; font-size: clamp(1.5rem, 4.5vw, 3.4rem); line-height: 1; letter-spacing: -.04em; transform: scale(0) rotate(-20deg); transform-origin: 0 100%; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .said .no-no { transform: rotate(6deg); }
 
-.ball { fill: var(--tint); stroke: #000; stroke-width: 3; transform: translate(222px, 337px); }
+.ball { fill: var(--tint); transform: translate(150px, 257px); }
 .ball path { fill: none; stroke: #000; stroke-width: 3; }
+.net { fill: none; stroke: #b3b3b3; stroke-width: 2; }
+.rim { stroke: #fff; stroke-width: 4; stroke-linecap: round; }
 
-/* What is new: the words above, the game below */
-.hard .ink, .make .ink { align-self: stretch; }
-.hard small { display: block; margin-bottom: .35em; font-size: .34em; letter-spacing: 0; }
-.hard .screen { --r: -2deg; border-color: #2a0703; }
+.hard small { display: block; margin-bottom: .4em; font-size: .34em; letter-spacing: 0; }
+.hard h2, .make h2 { font-size: clamp(2.6rem, 6.8vw, 7rem); max-width: 15ch; }
+.make .ink > * + * { margin-top: 1rem; }
+:is(.hard, .make) .phone { width: min(86vw, 62rem, 84svh); }
 .make .screen { --r: 2deg; }
-.hard h2, .make h2 { font-size: clamp(2.6rem, 5.6vw, 6rem); max-width: none; }
-.hard .lead, .make .lead { max-width: 44em; font-size: clamp(1.3rem, 2vw, 1.8rem); }
-:is(.hard, .make) .phone { width: min(86vw, 62rem, 92svh); }
-.broken { transform: translate(420px, 160px); }
-.broken path { fill: var(--ember); stroke: #000; stroke-width: 7; stroke-linejoin: round; transform-origin: 0 0; }
-.broken path:first-child { transform: translate(-14px, 8px) rotate(-7deg); animation: snap-left 4s cubic-bezier(.3, 1.6, .5, 1) infinite; }
-.broken path:last-child { transform: translate(14px, 8px) rotate(7deg); animation: snap-right 4s cubic-bezier(.3, 1.6, .5, 1) infinite; }
-@keyframes snap-left { 0%, 30% { transform: none; } 38%, 100% { transform: translate(-14px, 8px) rotate(-7deg); } }
-@keyframes snap-right { 0%, 30% { transform: none; } 38%, 100% { transform: translate(14px, 8px) rotate(7deg); } }
+.make .bar { background: none; border: clamp(2px, .35vw, 5px) dashed #6d6d73; height: clamp(13px, 2vw, 28px); }
+.make .bar i { display: none; }
+/* As the game breaks it */
+.broken { display: flex; width: 100%; margin-top: 6%; }
+.broken i { flex: 1; height: clamp(9px, 1.5vw, 20px); background: var(--tint); }
+.broken i:first-child { border-radius: 99px 0 0 99px; clip-path: polygon(0 0, 98.5% 0, 100% 35%, 98% 65%, 99.5% 100%, 0 100%); transform: translate(-1%, 60%) rotate(-6deg); }
+.broken i:last-child { border-radius: 0 99px 99px 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 1% 100%, 0 65%, 2% 35%); transform: translate(1%, 60%) rotate(6deg); }
 
 /* The other game, in its own colours: the only place of the page that is not a bar */
 .crown { position: relative; display: flex; align-items: center; min-height: 88svh; overflow: clip; padding: 4rem var(--side); background: #2b1a22; color: #fff; text-decoration: none; }

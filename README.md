@@ -24,7 +24,6 @@ Then, from the game:
 - `texts/`: `short`, for search engines, is the short text of the 14 `store/*/fiche.txt` (`{n}` stands for the number of levels). The home page shows the levels rather than telling about them: keep it to a few words;
 - `pages/`: the privacy and help pages, in English and French, follow its `PRIVACY.md` and `SUPPORT.md`;
 - `build.py` and `drawings.py`: the phones of the home page show the place of their level in the game (`Levels.kt`), which moves when levels do.
-- `static/level-*.webp`, `hardcore.webp` and `workshop-*.webp`: screens of the game on an iPhone, taken by `store/source/shoot.sh` in the game, cut to 20:9 and 1400 wide. In that of level 80, the ball is taken away: the page throws its own. To be taken again when one of these levels is redrawn.
 
 ## Google and Bing
 
